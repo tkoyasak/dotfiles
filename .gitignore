@@ -1,0 +1,10 @@
+result
+*.log
+
+/tmp
+/issues
+/.claude
+
+TODO.md
+
+/modules/_*.nix
