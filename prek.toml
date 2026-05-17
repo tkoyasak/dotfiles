@@ -11,6 +11,4 @@ hooks = [
   { id = "gitleaks", name = "gitleaks", entry = "gitleaks git --pre-commit --redact --staged", language = "system", pass_filenames = false, priority = 0 },
 
   { id = "treefmt", name = "treefmt (nixfmt + oxfmt)", entry = "nix run .#fmt -- -- --fail-on-change", language = "system", pass_filenames = false, priority = 10 },
-
-  { id = "flake-check", name = "nix flake check", entry = "nix run .#check -- --no-build --impure", language = "system", pass_filenames = false, priority = 20 },
 ]

@@ -62,6 +62,7 @@
       python3
       # qgis
       ripgrep
+      roots
       rumdl
       secretspec
       # sqlc
@@ -73,6 +74,7 @@
       typescript-language-server
       # typos
       # uv
+      vite-plus
       # wasm-pack
       # wrkflw
       xdg-ninja
