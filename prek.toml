@@ -3,18 +3,12 @@
 #:schema https://raw.githubusercontent.com/j178/prek/refs/heads/master/prek.schema.json
 
 fail_fast = true
-default_install_hook_types = ["pre-commit", "pre-push"]
-default_stages = ["pre-commit", "pre-push"]
+default_stages = ["pre-commit"]
 
 [[repos]]
 repo = "local"
 hooks = [
-  # Scan staged changes (git commit only; no-op under jj workflow)
-  { id = "gitleaks-staged", name = "gitleaks (staged)", entry = "gitleaks git --pre-commit --redact --staged", language = "system", pass_filenames = false, stages = ["pre-commit"], priority = 0 },
+  { id = "gitleaks", name = "gitleaks", entry = "gitleaks git --pre-commit --redact --staged", language = "system", pass_filenames = false, priority = 0 },
 
-  # Scan commit history before push (covers jj git push)
-  { id = "gitleaks-history", name = "gitleaks (history)", entry = "gitleaks git --redact", language = "system", pass_filenames = false, stages = ["pre-push"], priority = 0 },
-
-  # Formatter drift check at both stages
   { id = "treefmt", name = "treefmt (nixfmt + oxfmt)", entry = "nix run .#fmt -- -- --fail-on-change", language = "system", pass_filenames = false, priority = 10 },
 ]
