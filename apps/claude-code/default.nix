@@ -1,5 +1,6 @@
 { config, ... }:
 let
+  ghqRoot = builtins.head config.programs.git.settings.ghq.root;
   # Create symlinks for claude config files
   mkClaudeSymlinks =
     names:
@@ -10,7 +11,7 @@ let
         inherit (config.lib.file) mkOutOfStoreSymlink;
 
         configDir = ".config/claude";
-        dotfilesDir = "${config.home.homeDirectory}/dotfiles/apps/claude-code";
+        dotfilesDir = "${ghqRoot}/github.com/tkoyasak/dotfiles/apps/claude-code";
       in
       {
         name = "${configDir}/${name}";
