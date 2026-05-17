@@ -32,6 +32,7 @@
       cargo-shear
       cursor-agent
       # devenv
+      entire
       fd
       flatbuffers
       ffmpeg
@@ -91,7 +92,7 @@
       # google-chrome
       obsidian
       raycast
-      secretive
+      # secretive
       spotify
       # vscode
       # zoom-us

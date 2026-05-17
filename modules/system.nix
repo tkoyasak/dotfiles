@@ -13,4 +13,22 @@
 
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
   system.stateVersion = 6;
+
+  # GC / optimise config for when we switch off Determinate Nix
+  # (requires `nix.enable = true`).
+  # nix.gc = {
+  #   automatic = true;
+  #   interval = {
+  #     Hour = 3;
+  #     Minute = 0;
+  #   };
+  #   options = "--delete-older-than 7d";
+  # };
+  # nix.optimise = {
+  #   automatic = true;
+  #   interval = {
+  #     Hour = 4;
+  #     Minute = 00;
+  #   };
+  # };
 }

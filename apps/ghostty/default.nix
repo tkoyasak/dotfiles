@@ -5,6 +5,7 @@
     package = pkgs.ghostty-bin;
 
     enableZshIntegration = true;
+    enableFishIntegration = true;
     installBatSyntax = true;
 
     settings = {
