@@ -32,6 +32,7 @@
       function ls_after_cd --on-variable PWD
         eza -a
       end
+      devenv hook fish | source
     '';
 
     plugins = [

@@ -34,6 +34,7 @@
 
     initContent = ''
       add-zsh-hook chpwd ls_after_cd
+      eval "$(devenv hook zsh)"
     '';
 
     plugins = [
