@@ -23,6 +23,22 @@
         "type": "github"
       }
     },
+    "ast-grep-skill": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1769044697,
+        "narHash": "sha256-LgGFtPieyKtoru22AhHW8hvkJ8kCHO2Cr8rBOWGuxvY=",
+        "owner": "ast-grep",
+        "repo": "agent-skill",
+        "rev": "577f4d4507678f2c8cee150fae25e6ce309f70b1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ast-grep",
+        "repo": "agent-skill",
+        "type": "github"
+      }
+    },
     "blueprint": {
       "inputs": {
         "nixpkgs": [
@@ -396,9 +412,26 @@
         "type": "github"
       }
     },
+    "prek-skill": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1779088870,
+        "narHash": "sha256-Zwn59q+eIUE7f12MK181TtI/OnQNzRiqMjeOhViAkls=",
+        "owner": "j178",
+        "repo": "prek",
+        "rev": "2a0da57faddae03fd6d8985776ab2ec33d0b99e5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "j178",
+        "repo": "prek",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agent-skills": "agent-skills",
+        "ast-grep-skill": "ast-grep-skill",
         "brew-api": "brew-api",
         "brew-nix": "brew-nix",
         "flake-parts": "flake-parts",
@@ -409,6 +442,7 @@
         "nix-darwin": "nix-darwin",
         "nix-vite-plus": "nix-vite-plus",
         "nixpkgs": "nixpkgs",
+        "prek-skill": "prek-skill",
         "rust-overlay": "rust-overlay_2",
         "treefmt-nix": "treefmt-nix_2"
       }

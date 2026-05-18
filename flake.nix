@@ -58,6 +58,16 @@
       inputs.home-manager.follows = "home-manager";
     };
 
+    prek-skill = {
+      url = "github:j178/prek";
+      flake = false;
+    };
+
+    ast-grep-skill = {
+      url = "github:ast-grep/agent-skill";
+      flake = false;
+    };
+
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
     };
