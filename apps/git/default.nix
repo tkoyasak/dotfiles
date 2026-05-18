@@ -87,6 +87,8 @@
     ignores = [
       ".DS_Store"
 
+      ".jj"
+
       # Editors
       ".vscode"
       ".idea"
