@@ -1,6 +1,10 @@
 {
   "lsp": {
     "oxfmt": {
+      "binary": {
+        "path": "oxfmt",
+        "arguments": ["--lsp"]
+      },
       "initialization_options": {
         "settings": {
           "fmt.configPath": null
