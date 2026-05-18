@@ -25,10 +25,11 @@ nix run .#switch
 
 ### 3. Install git hooks
 
-Via [prek](https://prek.j178.dev):
+Via [git-hooks.nix](https://github.com/cachix/git-hooks.nix). Entering the
+dev shell installs the hooks into `.git/hooks`:
 
 ```sh
-prek install
+nix develop
 ```
 
 ## Garbage collection

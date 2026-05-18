@@ -103,7 +103,7 @@ in
     flake = buildSystemConfig config.host;
 
     perSystem =
-      {
+      psArgs@{
         lib,
         pkgs,
         system,
@@ -122,7 +122,7 @@ in
         appDefs = {
           build = {
             script = ''
-              exec nix build --impure .#${platformDef.configKey}."${cfg.hostname}".system "$@"
+              exec nix build --impure -L .#${platformDef.configKey}."${cfg.hostname}".system "$@"
             '';
             description = "Build the system configuration";
           };
@@ -156,9 +156,9 @@ in
 
           check = {
             script = ''
-              exec nix flake check "$@"
+              exec nix flake check --impure --no-build "$@"
             '';
-            description = "Run flake checks";
+            description = "Run flake checks (eval only, no build)";
           };
 
           help = {
@@ -193,6 +193,26 @@ in
           |> lib.mapAttrs (_: v: v.config.system.build.toplevel);
 
         apps = appDefs |> lib.mapAttrs (name: app: mkApp app.script app.description);
+
+        pre-commit.settings.hooks = {
+          # gitleaks is not in git-hooks.nix's built-in hook set; define it inline.
+          gitleaks = {
+            enable = true;
+            name = "gitleaks";
+            description = "Detect secrets in staged changes.";
+            entry = "${lib.getExe pkgs.gitleaks} git --pre-commit --redact --staged";
+            pass_filenames = false;
+          };
+          treefmt = {
+            enable = true;
+            package = psArgs.config.treefmt.build.wrapper;
+          };
+        };
+
+        # `nix develop` to install the pre-commit hook into .git/hooks.
+        devShells.default = pkgs.mkShell {
+          shellHook = psArgs.config.pre-commit.installationScript;
+        };
       };
   };
 }

@@ -1,6 +1,7 @@
 result
 *.log
 .jj
+.pre-commit-config.yaml
 
 /tmp
 /issues

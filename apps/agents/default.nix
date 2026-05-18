@@ -22,10 +22,11 @@
         input = "ast-grep-skill";
         subdir = "ast-grep/skills";
       };
-      local = {
-        path = ./.;
-        subdir = "skills";
-      };
+      # Uncomment once apps/agents/skills/ has at least one SKILL.md.
+      # local = {
+      #   path = ./.;
+      #   subdir = "skills";
+      # };
     };
 
     skills.enableAll = true;
@@ -37,10 +38,12 @@
   };
 
   # claude-code resources (read-only via nix store).
+  # Uncomment each option once the corresponding apps/agents/<dir>/ has at
+  # least one file. Empty directories are not included in the store snapshot.
   programs.claude-code = {
-    agentsDir = ./agents;
-    commandsDir = ./commands;
-    rulesDir = ./rules;
-    hooksDir = ./hooks;
+    # agentsDir = ./agents;
+    # commandsDir = ./commands;
+    # rulesDir = ./rules;
+    # hooksDir = ./hooks;
   };
 }
