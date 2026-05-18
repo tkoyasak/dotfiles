@@ -52,6 +52,12 @@
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
 
+    agent-skills = {
+      url = "github:Kyure-A/agent-skills-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
     };
