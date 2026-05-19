@@ -26,7 +26,7 @@
 
     siteFunctions = {
       ls_after_cd = ''
-        print -P '%F{blue}%~%f'
+        print -P '%~:'
         eza -a
       '';
     };
