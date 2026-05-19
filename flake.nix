@@ -38,7 +38,8 @@
     };
 
     nix-vite-plus = {
-      url = "github:ryoppippi/nix-vite-plus";
+      # Pin to vite-plus 0.1.20; 0.1.21 has a missing pnpm tarball.
+      url = "github:ryoppippi/nix-vite-plus/c965c34f";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -49,7 +50,9 @@
 
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
+      # Intentionally NOT following nixpkgs so cache.numtide.com hits.
+      # Treefmt/flake-parts can still follow root since they don't affect
+      # the store paths of the cached packages.
       inputs.treefmt-nix.follows = "treefmt-nix";
       inputs.flake-parts.follows = "flake-parts";
     };

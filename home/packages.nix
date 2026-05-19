@@ -43,7 +43,7 @@
       roots
       rumdl
       secretspec
-      vite-plus
+      # vite-plus  # blocked by upstream pnpmDeps hash mismatch in nix-vite-plus
       xdg-ninja
       zizmor
       zstd
