@@ -15,7 +15,6 @@
       "AUTO_CD"
       "AUTO_LIST"
       "AUTO_MENU"
-      "AUTO_NAME_DIRS"
       "CDABLE_VARS"
     ];
 
