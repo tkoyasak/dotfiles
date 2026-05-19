@@ -30,6 +30,9 @@
 
     interactiveShellInit = ''
       function ls_after_cd --on-variable PWD
+        set_color blue
+        string replace -r "^$HOME" '~' -- $PWD
+        set_color normal
         eza -a
       end
       devenv hook fish | source

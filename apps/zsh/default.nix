@@ -25,8 +25,8 @@
     ];
 
     siteFunctions = {
-      # TODO: print `pwd`
       ls_after_cd = ''
+        print -P '%F{blue}%~%f'
         eza -a
       '';
     };
