@@ -134,8 +134,11 @@ in
                   sudo nixos-rebuild switch --impure --flake .#${cfg.hostname}
                 ''
               else
+                # Preserve USER/HOME so `builtins.getEnv "USER"` inside the
+                # sudo'd nix-darwin evaluation still resolves to the invoking
+                # user instead of root.
                 ''
-                  sudo nix run nix-darwin -- switch --impure --flake .#${cfg.hostname}
+                  sudo USER="$USER" HOME="$HOME" nix run nix-darwin -- switch --impure --flake .#${cfg.hostname}
                 '';
             description = "Activate the system configuration";
           };
