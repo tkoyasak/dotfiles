@@ -60,16 +60,6 @@
       inputs.home-manager.follows = "home-manager";
     };
 
-    prek-skill = {
-      url = "github:j178/prek";
-      flake = false;
-    };
-
-    ast-grep-skill = {
-      url = "github:ast-grep/agent-skill";
-      flake = false;
-    };
-
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
     };
@@ -82,6 +72,21 @@
     git-hooks-nix = {
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    ast-grep-skill = {
+      url = "github:ast-grep/agent-skill";
+      flake = false;
+    };
+
+    obsidian-skill = {
+      url = "github:kepano/obsidian-skills";
+      flake = false;
+    };
+
+    prek-skill = {
+      url = "github:j178/prek";
+      flake = false;
     };
   };
 

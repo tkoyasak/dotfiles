@@ -10,17 +10,21 @@
     enable = true;
 
     sources = {
+      ast-grep = {
+        input = "ast-grep-skill";
+        subdir = "ast-grep/skills";
+      };
       hunk = {
         input = "hunk";
+        subdir = "skills";
+      };
+      obsidian = {
+        input = "obsidian-skill";
         subdir = "skills";
       };
       prek = {
         input = "prek-skill";
         subdir = "skills";
-      };
-      ast-grep = {
-        input = "ast-grep-skill";
-        subdir = "ast-grep/skills";
       };
       # Uncomment once apps/agents/skills/ has at least one SKILL.md.
       # local = {

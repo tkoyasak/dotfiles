@@ -454,6 +454,22 @@
         "type": "github"
       }
     },
+    "obsidian-skill": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1778185448,
+        "narHash": "sha256-2kr8fmkuxRLaTy2O+dTv9K+75mRIqkLmaArw2/hj5uc=",
+        "owner": "kepano",
+        "repo": "obsidian-skills",
+        "rev": "ac9398734fe719565809f7a6048b05c36b1ca38f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kepano",
+        "repo": "obsidian-skills",
+        "type": "github"
+      }
+    },
     "prek-skill": {
       "flake": false,
       "locked": {
@@ -485,6 +501,7 @@
         "nix-darwin": "nix-darwin",
         "nix-vite-plus": "nix-vite-plus",
         "nixpkgs": "nixpkgs",
+        "obsidian-skill": "obsidian-skill",
         "prek-skill": "prek-skill",
         "rust-overlay": "rust-overlay",
         "treefmt-nix": "treefmt-nix_2"
