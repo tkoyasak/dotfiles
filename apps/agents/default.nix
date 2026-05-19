@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, config, ... }:
 {
   # agent-skills-nix: declarative Agent Skills management.
   # Discovers SKILL.md-bearing directories from `sources` and rsyncs the
@@ -37,7 +37,14 @@
 
     targets = {
       agents.enable = true;
-      claude.enable = true;
+      claude = {
+        enable = true;
+        # The module's default dest is ${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills.
+        # CLAUDE_CONFIG_DIR is exported via home.sessionVariables, but
+        # home-manager activation runs without session vars, so the fallback
+        # ~/.claude/skills wins. Pin dest to claude-code's actual configDir.
+        dest = "${config.programs.claude-code.configDir}/skills";
+      };
     };
   };
 
