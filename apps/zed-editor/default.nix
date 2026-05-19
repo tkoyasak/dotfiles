@@ -65,32 +65,34 @@
           type = "registry";
         };
       };
-    };
 
-    # Auto-installed when Zed starts (global setting; not allowed in
-    # project-level .zed/settings.json).
-    extensions = [
-      "asciidoc"
-      "astro"
-      "comment"
-      "deno"
-      "flatbuffers"
-      "git-firefly"
-      "github-actions"
-      "haskell"
-      "html"
-      "java"
-      "just"
-      "kotlin"
-      "nix"
-      "oxc"
-      "pkl"
-      "scheme"
-      "sql"
-      "tombi"
-      "toml"
-      "xml"
-    ];
+      # Auto-installed when Zed starts (global setting; not allowed in
+      # project-level .zed/settings.json). Kept here in userSettings rather
+      # than the module's `extensions` option so the drift check (which only
+      # diffs userSettings) covers them.
+      auto_install_extensions = {
+        asciidoc = true;
+        astro = true;
+        comment = true;
+        deno = true;
+        flatbuffers = true;
+        git-firefly = true;
+        github-actions = true;
+        haskell = true;
+        html = true;
+        java = true;
+        just = true;
+        kotlin = true;
+        nix = true;
+        oxc = true;
+        pkl = true;
+        scheme = true;
+        sql = true;
+        tombi = true;
+        toml = true;
+        xml = true;
+      };
+    };
   };
 
   # Pinned binary for claude-acp (referenced above).
@@ -116,8 +118,8 @@
           def leaves: paths(type != "object");
           [ $a[0] | leaves ] as $paths |
           $paths[] as $p |
-          ($a[0] | getpath($p))      as $av |
-          ($e[0] | getpath($p) // null) as $ev |
+          ($a[0] | getpath($p)) as $av |
+          ($e[0] | getpath($p)) as $ev |
           if $av != $ev then
             "\($p | join(".")): actual=\($av | tojson)  nix=\($ev | tojson)"
           else empty end
