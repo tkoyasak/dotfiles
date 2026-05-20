@@ -1,7 +1,6 @@
 {
   pkgs,
   lib,
-  config,
   ...
 }:
 {
@@ -10,8 +9,11 @@
     # Use system Zed (Homebrew); nix builds are too slow / often broken on darwin.
     package = null;
 
-    # mutableUserSettings defaults to true: these values are merged into
-    # ~/.config/zed/settings.json on switch, so GUI edits persist.
+    # Symlink ~/.config/zed/settings.json straight to the nix store
+    # (read-only). GUI edits cannot persist — every setting must be
+    # declared here, same as any other home-manager-managed dotfile.
+    mutableUserSettings = false;
+
     userSettings = {
       # Appearance
       theme = "One Dark";
@@ -35,6 +37,33 @@
 
       # Disable built-in AI; we use external agents via agent_servers.
       disable_ai = true;
+
+      # Privacy / security
+      telemetry = {
+        diagnostics = false; # Sentry crash / diagnostic events
+        metrics = false; # Snowflake / Amplitude usage metrics
+      };
+      auto_update = false; # Zed itself is managed by Homebrew; avoid in-app updates
+      redact_private_values = true; # Hide values in files matching private_files
+      session.restore_unsaved_buffers = false; # Don't persist unsaved scratch content across restarts
+      # private_files is replaced (not merged) when set, so the Zed defaults
+      # are restated here alongside the additions.
+      private_files = [
+        # Zed defaults
+        "**/.env*"
+        "**/*.pem"
+        "**/*.key"
+        "**/*.cert"
+        "**/*.crt"
+        "**/secrets.yml"
+        # Additions
+        "**/id_rsa*"
+        "**/id_ed25519*"
+        "**/.aws/**"
+        "**/.ssh/**"
+        "**/*.kdbx"
+        "**/credentials"
+      ];
 
       # Panel layout
       outline_panel.dock = "left";
@@ -65,71 +94,36 @@
           type = "registry";
         };
       };
-
-      # Auto-installed when Zed starts (global setting; not allowed in
-      # project-level .zed/settings.json). Kept here in userSettings rather
-      # than the module's `extensions` option so the drift check (which only
-      # diffs userSettings) covers them.
-      auto_install_extensions = {
-        asciidoc = true;
-        astro = true;
-        comment = true;
-        deno = true;
-        flatbuffers = true;
-        git-firefly = true;
-        github-actions = true;
-        haskell = true;
-        html = true;
-        java = true;
-        just = true;
-        kotlin = true;
-        nix = true;
-        oxc = true;
-        pkl = true;
-        scheme = true;
-        sql = true;
-        tombi = true;
-        toml = true;
-        xml = true;
-      };
     };
+
+    # Auto-installed when Zed starts (global setting; not allowed in
+    # project-level .zed/settings.json). The home-manager module writes
+    # these as auto_install_extensions in the generated settings.json.
+    extensions = [
+      # First-party — github.com/zed-industries/zed/tree/main/extensions
+      "html"
+
+      # Official — github.com/orgs/zed-extensions/repositories
+      "astro"
+      "deno"
+      "git-firefly"
+      "haskell"
+      "nix"
+      "scheme"
+      "sql"
+      "toml"
+
+      # Community / third-party
+      "comment"
+      "flatbuffers"
+      "github-actions"
+      "oxc"
+      "pkl"
+      "tombi"
+      "xml"
+    ];
   };
 
   # Pinned binary for claude-acp (referenced above).
   home.packages = [ pkgs.claude-agent-acp ];
-
-  # Fail switch if ~/.config/zed/settings.json drifts from
-  # programs.zed-editor.userSettings (e.g. GUI edits added a new key or
-  # changed an existing value). Forces drift to be migrated into nix
-  # before switch silently overwrites it via the merge activation.
-  home.activation.zedSettingsDriftCheck =
-    let
-      expectedJson = pkgs.writeText "zed-expected.json" (
-        builtins.toJSON config.programs.zed-editor.userSettings
-      );
-    in
-    config.lib.dag.entryBefore [ "writeBoundary" ] ''
-      actual="${config.xdg.configHome}/zed/settings.json"
-      if [ ! -f "$actual" ]; then exit 0; fi
-      drift=$(${pkgs.jq}/bin/jq -nr \
-        --slurpfile a "$actual" \
-        --slurpfile e ${expectedJson} \
-        '
-          def leaves: paths(type != "object");
-          [ $a[0] | leaves ] as $paths |
-          $paths[] as $p |
-          ($a[0] | getpath($p)) as $av |
-          ($e[0] | getpath($p)) as $ev |
-          if $av != $ev then
-            "\($p | join(".")): actual=\($av | tojson)  nix=\($ev | tojson)"
-          else empty end
-        ')
-      if [ -n "$drift" ]; then
-        echo "==> Zed settings drift detected:" >&2
-        echo "$drift" | sed 's/^/  /' >&2
-        echo "" >&2
-        echo "Update apps/zed-editor/default.nix to match, or remove from settings.json." >&2
-        exit 1
-      fi
-    '';
 }
