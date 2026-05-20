@@ -1,6 +1,7 @@
 result
 *.log
 .jj
+.direnv
 .pre-commit-config.yaml
 
 /tmp

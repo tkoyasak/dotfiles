@@ -14,9 +14,11 @@
     [
       # CLI packages
       # LSP/formatter/linter packages live in each project's
-      # flake.nix (`nix develop`), not here. Exceptions: nil/nixd (Nix
-      # LSP for editing this repo), oxfmt (used by `nix run .#fmt`),
-      # gitleaks (also wired via git-hooks.nix; kept for ad-hoc use).
+      # flake.nix devShell, auto-loaded via direnv. The dotfiles repo
+      # itself follows the same rule — see flake-module.nix's
+      # devShells.default + .envrc.
+      # Exception: gitleaks is also wired via git-hooks.nix but kept here
+      # for ad-hoc CLI use outside `nix develop`.
       ast-grep
       bat
       cursor-agent
@@ -30,10 +32,7 @@
       jq
       lazygit
       lazyjj
-      nil
-      nixd
       opencode
-      oxfmt
       pkl
       prek
       procs

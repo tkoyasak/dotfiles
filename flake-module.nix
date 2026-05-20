@@ -212,8 +212,23 @@ in
           };
         };
 
-        # `nix develop` to install the pre-commit hook into .git/hooks.
+        # `nix develop` (auto-loaded via direnv from .envrc) provides this
+        # repo's editing toolchain — kept out of global home.packages so
+        # only directories that opt-in see them.
+        #
+        # Formatters/linters come from treefmt-nix's build outputs so the
+        # `programs.<name>.enable = true` config in flake.nix is the single
+        # source of truth — adding a tool there exposes it both to
+        # `nix run .#fmt` and the editor CLI without duplication.
+        # LSPs (not treefmt programs) are listed bare.
         devShells.default = pkgs.mkShell {
+          packages = [
+            pkgs.nil # Nix LSP
+            pkgs.nixd # Nix LSP (stronger evaluation, complements nil)
+            psArgs.config.treefmt.build.wrapper
+          ]
+          ++ (lib.attrValues psArgs.config.treefmt.build.programs);
+          # Also installs the pre-commit hook into .git/hooks.
           shellHook = psArgs.config.pre-commit.installationScript;
         };
       };
