@@ -22,10 +22,6 @@
         input = "obsidian-skill";
         subdir = "skills";
       };
-      prek = {
-        input = "prek-skill";
-        subdir = "skills";
-      };
       # Uncomment once apps/agents/skills/ has at least one SKILL.md.
       # local = {
       #   path = ./.;

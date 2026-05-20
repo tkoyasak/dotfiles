@@ -86,11 +86,6 @@
       url = "github:kepano/obsidian-skills";
       flake = false;
     };
-
-    prek-skill = {
-      url = "github:j178/prek";
-      flake = false;
-    };
   };
 
   outputs =

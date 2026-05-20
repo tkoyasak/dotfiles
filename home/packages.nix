@@ -28,13 +28,11 @@
       gh
       ghq
       gitleaks
-      jdk25_headless
       jq
       lazygit
       lazyjj
       opencode
       pkl
-      prek
       procs
       python3
       ripgrep

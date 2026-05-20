@@ -485,22 +485,6 @@
         "type": "github"
       }
     },
-    "prek-skill": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1779088870,
-        "narHash": "sha256-Zwn59q+eIUE7f12MK181TtI/OnQNzRiqMjeOhViAkls=",
-        "owner": "j178",
-        "repo": "prek",
-        "rev": "2a0da57faddae03fd6d8985776ab2ec33d0b99e5",
-        "type": "github"
-      },
-      "original": {
-        "owner": "j178",
-        "repo": "prek",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "agent-skills": "agent-skills",
@@ -517,7 +501,6 @@
         "nix-vite-plus": "nix-vite-plus",
         "nixpkgs": "nixpkgs_2",
         "obsidian-skill": "obsidian-skill",
-        "prek-skill": "prek-skill",
         "rust-overlay": "rust-overlay",
         "treefmt-nix": "treefmt-nix_2"
       }
