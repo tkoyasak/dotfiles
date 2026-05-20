@@ -13,11 +13,13 @@
     with pkgs;
     [
       # CLI packages
-      actionlint
+      # LSP/formatter/linter packages live in each project's
+      # flake.nix (`nix develop`), not here. Exceptions: nil/nixd (Nix
+      # LSP for editing this repo), oxfmt (used by `nix run .#fmt`),
+      # gitleaks (also wired via git-hooks.nix; kept for ad-hoc use).
       ast-grep
       bat
       cursor-agent
-      devenv
       entire
       fd
       ffmpeg
@@ -32,20 +34,15 @@
       nixd
       opencode
       oxfmt
-      oxlint
-      pinact
       pkl
-      pkl-lsp
       prek
       procs
       python3
       ripgrep
       roots
-      rumdl
       secretspec
       # vite-plus  # blocked by upstream pnpmDeps hash mismatch in nix-vite-plus
       xdg-ninja
-      zizmor
       zstd
 
       # macOS GUI app packages
