@@ -1,9 +1,13 @@
 {
   "lsp": {
     "oxfmt": {
+      // Zed's PATH lookup for `binary.path` searches its own process env,
+      // not the env it passes to the child, so direnv-supplied paths are
+      // missed when Zed is launched from Finder/Spotlight. Wrap via
+      // /usr/bin/env so resolution happens with the child env (direnv PATH).
       "binary": {
-        "path": "oxfmt",
-        "arguments": ["--lsp"]
+        "path": "/usr/bin/env",
+        "arguments": ["oxfmt", "--lsp"]
       },
       "initialization_options": {
         "settings": {
@@ -18,8 +22,8 @@
       "format_on_save": "on",
       "formatter": {
         "external": {
-          "command": "nixfmt",
-          "arguments": []
+          "command": "/usr/bin/env",
+          "arguments": ["nixfmt"]
         }
       }
     },
