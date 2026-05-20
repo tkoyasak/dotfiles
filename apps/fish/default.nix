@@ -33,7 +33,6 @@
         echo (string replace -r "^$HOME" '~' -- $PWD):
         eza -a
       end
-      devenv hook fish | source
     '';
 
     plugins = [
