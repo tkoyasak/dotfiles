@@ -65,6 +65,33 @@
         "**/credentials"
       ];
 
+      # Per-language overrides. Disable built-in language servers we don't
+      # want: json-language-server for JSON, and ESLint across JS/TS variants.
+      # "..." keeps every other default/extension server active; without it
+      # only the listed servers would run. So "!name" + "..." disables one
+      # server while leaving the rest (e.g. vtsls) untouched.
+      languages = {
+        # json-language-server stays on. Note: it lacks $dynamicRef support
+        # (Draft 2020-12), so schemas using it warn "The schema uses
+        # meta-schema features ($dynamicRef) that are not yet supported by
+        # the validator." See microsoft/vscode-json-languageservice#323.
+        JSON.language_servers = [
+          "..."
+        ];
+        JavaScript.language_servers = [
+          "!eslint"
+          "..."
+        ];
+        TypeScript.language_servers = [
+          "!eslint"
+          "..."
+        ];
+        TSX.language_servers = [
+          "!eslint"
+          "..."
+        ];
+      };
+
       # Panel layout
       outline_panel.dock = "left";
       collaboration_panel.dock = "left";
