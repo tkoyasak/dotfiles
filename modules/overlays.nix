@@ -30,6 +30,11 @@
         };
       })
 
+      # pkf wraps the Pkl CLI onto PATH, so no separate pkl install is needed.
+      (final: prev: {
+        pkfire = inputs.pkfire.packages.${prev.stdenv.hostPlatform.system}.default;
+      })
+
       # See available tools at https://github.com/numtide/llm-agents.nix
       (final: prev: {
         inherit (inputs.llm-agents.packages.${prev.stdenv.hostPlatform.system})
@@ -37,7 +42,7 @@
           claude-code
           claude-agent-acp
           coderabbit-cli
-          codex
+          # codex
           copilot-cli
           cursor-agent
           gemini-cli

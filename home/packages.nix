@@ -32,7 +32,7 @@
       lazygit
       lazyjj
       opencode
-      pkl
+      pkfire
       procs
       python3
       ripgrep

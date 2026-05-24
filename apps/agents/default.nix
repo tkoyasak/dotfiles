@@ -22,6 +22,10 @@
         input = "obsidian-skill";
         subdir = "skills";
       };
+      pkfire = {
+        input = "pkfire";
+        subdir = "skills";
+      };
       # Uncomment once apps/agents/skills/ has at least one SKILL.md.
       # local = {
       #   path = ./.;

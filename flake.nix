@@ -48,6 +48,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    pkfire = {
+      url = "github:mizchi/pkfire";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
       # Intentionally NOT following nixpkgs so cache.numtide.com hits.
