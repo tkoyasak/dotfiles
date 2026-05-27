@@ -1,7 +1,46 @@
-{ ... }:
+{ pkgs, ... }:
 {
   programs.helix = {
     enable = true;
+
+    # By default the helix flake builds every tree-sitter grammar in
+    # languages.toml on each rebuild. `includeGrammarIf` (a grammar -> bool
+    # filter forwarded to grammars.nix) restricts the build to the grammars
+    # we actually use. Unlisted languages simply lose highlighting; nothing
+    # errors. `comment`/`regex` are kept because most languages inject them.
+    # Grammar names: https://github.com/helix-editor/helix/blob/master/languages.toml
+    package = pkgs.helix.override {
+      includeGrammarIf =
+        grammar:
+        builtins.elem grammar.name [
+          "bash"
+          "comment"
+          "dockerfile"
+          "git-config"
+          "git-rebase"
+          "gitattributes"
+          "gitcommit"
+          "gitignore"
+          "go"
+          "gomod"
+          "gowork"
+          "javascript"
+          "jsdoc"
+          "json"
+          "markdown"
+          "markdown_inline"
+          "nix"
+          "pkl"
+          "python"
+          "regex"
+          "rust"
+          "rust-format-args"
+          "toml"
+          "tsx"
+          "typescript"
+          "yaml"
+        ];
+    };
 
     defaultEditor = true;
 
@@ -17,64 +56,6 @@
       };
     };
 
-    languages = {
-      # language-server = {
-      #   oxfmt = {
-      #     command = "oxfmt";
-      #     args = [ "--lsp" ];
-      #   };
-      #   oxlint = {
-      #     command = "oxlint";
-      #     args = [ "--lsp" ];
-      #   };
-      # };
-
-      # language = [
-      #   {
-      #     name = "javascript";
-      #     language-servers = [
-      #       {
-      #         name = "typescript-language-server";
-      #         except-features = [ "format" ];
-      #       }
-      #       "oxlint"
-      #     ];
-      #     auto-format = true;
-      #   }
-      #   {
-      #     name = "jsx";
-      #     language-servers = [
-      #       {
-      #         name = "typescript-language-server";
-      #         except-features = [ "format" ];
-      #       }
-      #       "oxlint"
-      #     ];
-      #     auto-format = true;
-      #   }
-      #   {
-      #     name = "tsx";
-      #     language-servers = [
-      #       {
-      #         name = "typescript-language-server";
-      #         except-features = [ "format" ];
-      #       }
-      #       "oxlint"
-      #     ];
-      #     auto-format = true;
-      #   }
-      #   {
-      #     name = "typescript";
-      #     language-servers = [
-      #       {
-      #         name = "typescript-language-server";
-      #         except-features = [ "format" ];
-      #       }
-      #       "oxlint"
-      #     ];
-      #     auto-format = true;
-      #   }
-      # ];
-    };
+    languages = { };
   };
 }
