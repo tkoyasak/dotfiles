@@ -30,6 +30,25 @@
         };
       })
 
+      # leaf: terminal Markdown previewer. Not in nixpkgs / crates.io, so we
+      # pull the prebuilt x86_64-darwin release binary (a bare Mach-O exe).
+      # https://github.com/RivoLink/leaf/releases
+      (final: prev: {
+        leaf = prev.stdenvNoCC.mkDerivation rec {
+          pname = "leaf";
+          version = "1.23.1";
+          src = prev.fetchurl {
+            url = "https://github.com/RivoLink/leaf/releases/download/${version}/leaf-macos-x86_64";
+            hash = "sha256-O15eO8vqb3ovB25WqMJD+jTmgexbETQmFT1tIzy6mas=";
+          };
+          dontUnpack = true;
+          installPhase = ''
+            install -Dm755 $src $out/bin/leaf
+          '';
+          meta.mainProgram = "leaf";
+        };
+      })
+
       # pkf wraps the Pkl CLI onto PATH, so no separate pkl install is needed.
       (final: prev: {
         pkfire = inputs.pkfire.packages.${prev.stdenv.hostPlatform.system}.default;

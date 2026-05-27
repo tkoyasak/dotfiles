@@ -22,6 +22,7 @@
       ast-grep
       bat
       cursor-agent
+      defuddle
       entire
       fd
       ffmpeg
@@ -31,6 +32,7 @@
       jq
       lazygit
       lazyjj
+      leaf
       opencode
       pkfire
       procs
