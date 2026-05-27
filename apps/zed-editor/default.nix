@@ -25,11 +25,13 @@
       show_wrap_guides = true;
       autosave.after_delay.milliseconds = 1000;
 
-      # Disable formatters by default. Each project opts in via its own
-      # .zed/settings.json (e.g. format_on_save = "on" + formatter list).
-      format_on_save = "off";
-      formatter = "auto";
+      # format_on_save / formatter are left to each project's .zed/settings.json.
       prettier.allowed = false;
+
+      # Disable language servers by default. Each project opts in via its own
+      # .zed/settings.json (enable_language_server = true, optionally scoped
+      # per-language) and declares the language_servers list it wants there.
+      enable_language_server = false;
 
       # Diff / CLI
       diff_view_style = "split";
@@ -64,33 +66,6 @@
         "**/*.kdbx"
         "**/credentials"
       ];
-
-      # Per-language overrides. Disable built-in language servers we don't
-      # want: json-language-server for JSON, and ESLint across JS/TS variants.
-      # "..." keeps every other default/extension server active; without it
-      # only the listed servers would run. So "!name" + "..." disables one
-      # server while leaving the rest (e.g. vtsls) untouched.
-      languages = {
-        # json-language-server stays on. Note: it lacks $dynamicRef support
-        # (Draft 2020-12), so schemas using it warn "The schema uses
-        # meta-schema features ($dynamicRef) that are not yet supported by
-        # the validator." See microsoft/vscode-json-languageservice#323.
-        JSON.language_servers = [
-          "..."
-        ];
-        JavaScript.language_servers = [
-          "!eslint"
-          "..."
-        ];
-        TypeScript.language_servers = [
-          "!eslint"
-          "..."
-        ];
-        TSX.language_servers = [
-          "!eslint"
-          "..."
-        ];
-      };
 
       # Panel layout
       outline_panel.dock = "left";
