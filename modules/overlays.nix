@@ -9,24 +9,33 @@
       inputs.helix.overlays.default
       inputs.nix-vite-plus.overlays.default
 
+      # roots: use the prebuilt x86_64-darwin release zip (skip Go build +
+      # vendorHash churn). https://github.com/k1LoW/roots/releases
       (final: prev: {
-        roots = prev.buildGoModule rec {
+        roots = prev.stdenvNoCC.mkDerivation rec {
           pname = "roots";
           version = "0.4.1";
-          src = prev.fetchFromGitHub {
-            owner = "k1LoW";
-            repo = "roots";
-            rev = "v${version}";
-            hash = "sha256-ACMRfWY/lhc3C/KVhuUyS1rgkSHGWPxZrmYt+pXupJI=";
+          src = prev.fetchurl {
+            url = "https://github.com/k1LoW/roots/releases/download/v${version}/roots_v${version}_darwin_amd64.zip";
+            hash = "sha256-4JcLER4octI36Llb9gCi+Ow5ZQR0mcDiKODRjUwyGF0=";
           };
-          vendorHash = "sha256-uxcT5VzlTCxxnx09p13mot0wVbbas/otoHdg7QSDt4E=";
-          nativeBuildInputs = [ prev.installShellFiles ];
-          postInstall = ''
+          nativeBuildInputs = [
+            prev.unzip
+            prev.installShellFiles
+          ];
+          # The release zip stores files at the archive root (no top-level
+          # dir), which trips the default unpackPhase. Skip it and unzip
+          # manually in installPhase.
+          dontUnpack = true;
+          installPhase = ''
+            unzip $src
+            install -Dm755 roots $out/bin/roots
             installShellCompletion --cmd roots \
               --bash <($out/bin/roots completion bash) \
               --fish <($out/bin/roots completion fish) \
               --zsh <($out/bin/roots completion zsh)
           '';
+          meta.mainProgram = "roots";
         };
       })
 
