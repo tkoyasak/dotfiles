@@ -32,7 +32,6 @@
       jq
       lazygit
       lazyjj
-      leaf
       opencode
       pkfire
       procs
