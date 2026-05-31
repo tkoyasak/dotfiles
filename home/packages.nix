@@ -30,6 +30,7 @@
       ghq
       gitleaks
       jq
+      just
       lazygit
       lazyjj
       opencode
@@ -39,7 +40,7 @@
       ripgrep
       roots
       secretspec
-      # vite-plus  # blocked by upstream pnpmDeps hash mismatch in nix-vite-plus
+      # vite-plus
       xdg-ninja
       zstd
 
