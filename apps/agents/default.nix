@@ -26,6 +26,16 @@
         input = "pkfire";
         subdir = "skills";
       };
+      # mattpocock/skills is laid out as skills/<category>/<name>/SKILL.md,
+      # so we point subdir at the top `skills` dir and let discovery walk
+      # two levels (category → skill). idPrefix namespaces the IDs as
+      # `mattpocock/<category>/<name>` so the allowlist below is unambiguous.
+      mattpocock = {
+        input = "mattpocock-skills";
+        subdir = "skills";
+        idPrefix = "mattpocock";
+        filter.maxDepth = 2;
+      };
       # Uncomment once apps/agents/skills/ has at least one SKILL.md.
       # local = {
       #   path = ./.;
@@ -33,7 +43,25 @@
       # };
     };
 
-    skills.enableAll = true;
+    skills = {
+      # Existing sources stay opt-in-all. mattpocock is curated via `enable`.
+      enableAll = [
+        "ast-grep"
+        "hunk"
+        "obsidian"
+        "pkfire"
+      ];
+      enable = map (s: "mattpocock/${s}") [
+        "productivity/grill-me"
+        "productivity/caveman"
+        "productivity/handoff"
+        "productivity/write-a-skill"
+        "engineering/zoom-out"
+        "engineering/diagnose"
+        "engineering/prototype"
+        "engineering/tdd"
+      ];
+    };
 
     targets = {
       agents.enable = true;

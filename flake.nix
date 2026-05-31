@@ -38,8 +38,7 @@
     };
 
     nix-vite-plus = {
-      # Pin to vite-plus 0.1.20; 0.1.21 has a missing pnpm tarball.
-      url = "github:ryoppippi/nix-vite-plus/c965c34f";
+      url = "github:ryoppippi/nix-vite-plus";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -89,6 +88,11 @@
 
     obsidian-skill = {
       url = "github:kepano/obsidian-skills";
+      flake = false;
+    };
+
+    mattpocock-skills = {
+      url = "github:mattpocock/skills";
       flake = false;
     };
   };
