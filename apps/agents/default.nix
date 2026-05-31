@@ -26,15 +26,18 @@
         input = "pkfire";
         subdir = "skills";
       };
-      # mattpocock/skills is laid out as skills/<category>/<name>/SKILL.md,
-      # so we point subdir at the top `skills` dir and let discovery walk
-      # two levels (category → skill). idPrefix namespaces the IDs as
-      # `mattpocock/<category>/<name>` so the allowlist below is unambiguous.
-      mattpocock = {
+      # mattpocock/skills is laid out as skills/<category>/<name>/SKILL.md.
+      # agent-skills-nix turns a skill's discovered ID into its on-disk path,
+      # and Claude Code only finds skills at the skills-root top level. So we
+      # point each source at a single category dir: discovery then yields flat
+      # IDs (the skill names) that land at `<skills>/<name>/SKILL.md`.
+      mattpocock-productivity = {
         input = "mattpocock-skills";
-        subdir = "skills";
-        idPrefix = "mattpocock";
-        filter.maxDepth = 2;
+        subdir = "skills/productivity";
+      };
+      mattpocock-engineering = {
+        input = "mattpocock-skills";
+        subdir = "skills/engineering";
       };
       # Uncomment once apps/agents/skills/ has at least one SKILL.md.
       # local = {
@@ -44,22 +47,26 @@
     };
 
     skills = {
-      # Existing sources stay opt-in-all. mattpocock is curated via `enable`.
+      # Existing sources stay opt-in-all. mattpocock skills are flat IDs (the
+      # skill names) thanks to the per-category sources above, so we whitelist
+      # the wanted ones directly.
       enableAll = [
         "ast-grep"
         "hunk"
         "obsidian"
         "pkfire"
       ];
-      enable = map (s: "mattpocock/${s}") [
-        "productivity/grill-me"
-        "productivity/caveman"
-        "productivity/handoff"
-        "productivity/write-a-skill"
-        "engineering/zoom-out"
-        "engineering/diagnose"
-        "engineering/prototype"
-        "engineering/tdd"
+      enable = [
+        # mattpocock-productivity
+        "grill-me"
+        "caveman"
+        "handoff"
+        "write-a-skill"
+        # mattpocock-engineering
+        "zoom-out"
+        "diagnose"
+        "prototype"
+        "tdd"
       ];
     };
 
