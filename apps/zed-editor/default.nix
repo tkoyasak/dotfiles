@@ -71,7 +71,7 @@
       outline_panel.dock = "left";
       collaboration_panel.dock = "left";
       git_panel.dock = "left";
-      project_panel.dock = "right";
+      project_panel.dock = "left";
 
       agent = {
         dock = "right";

@@ -15,6 +15,8 @@
         builtins.elem grammar.name [
           "bash"
           "comment"
+          "css"
+          "diff"
           "dockerfile"
           "git-config"
           "git-rebase"
@@ -24,9 +26,13 @@
           "go"
           "gomod"
           "gowork"
+          "html"
           "javascript"
+          "jq"
           "jsdoc"
           "json"
+          "just"
+          "log"
           "markdown"
           "markdown_inline"
           "nix"
@@ -56,6 +62,6 @@
       };
     };
 
-    languages = { };
+    # languages = { };
   };
 }

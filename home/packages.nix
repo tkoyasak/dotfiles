@@ -34,13 +34,14 @@
       lazygit
       lazyjj
       opencode
+      pinact
       pkfire
       procs
       python3
       ripgrep
       roots
       secretspec
-      # vite-plus
+      vite-plus
       xdg-ninja
       zstd
 

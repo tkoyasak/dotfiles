@@ -48,7 +48,9 @@
     };
 
     pkfire = {
-      url = "github:mizchi/pkfire";
+      # Pinned: 0.12.0+ (rev 0019a4df) restricts meta.platforms to
+      # aarch64-darwin only, which breaks eval on this x86_64-darwin host.
+      url = "github:mizchi/pkfire/e43ea1ce8329524a763f9c145161a5489e1463b9";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

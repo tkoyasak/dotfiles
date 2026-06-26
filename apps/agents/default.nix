@@ -59,12 +59,15 @@
       enable = [
         # mattpocock-productivity
         "grill-me"
-        "caveman"
+        "grilling"
         "handoff"
-        "write-a-skill"
+        "teach"
+        "writing-great-skills"
         # mattpocock-engineering
-        "zoom-out"
-        "diagnose"
+        "codebase-design"
+        "diagnosing-bugs"
+        "domain-modeling"
+        "grill-with-docs"
         "prototype"
         "tdd"
       ];
