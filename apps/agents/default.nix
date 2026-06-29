@@ -92,7 +92,7 @@
   programs.claude-code = {
     # agentsDir = ./agents;
     # commandsDir = ./commands;
-    # rulesDir = ./rules;
+    rulesDir = ./rules;
     # hooksDir = ./hooks;
   };
 }
