@@ -8,10 +8,9 @@
       }
     },
     "oxfmt": {
-      // Zed's PATH lookup for `binary.path` searches its own process env,
-      // not the env it passes to the child, so direnv-supplied paths are
-      // missed when Zed is launched from Finder/Spotlight. Wrap via
-      // /usr/bin/env so resolution happens with the child env (direnv PATH).
+      // The oxc extension otherwise npm-fetches its own oxfmt. Override the
+      // language server binary to launch oxfmt from PATH instead, resolved by
+      // `env` against the direnv PATH (= the devShell/treefmt-pinned oxfmt).
       "binary": {
         "path": "/usr/bin/env",
         "arguments": ["oxfmt", "--lsp"]
