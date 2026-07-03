@@ -1,4 +1,10 @@
+// Nix language supprt: https://github.com/zed-extensions/nix
+// Oxc supprt: https://github.com/oxc-project/oxc-zed
 {
+  "enable_language_server": true,
+  "language_servers": ["nixd", "nil", "oxfmt", "!eslint", "!deno", "..."],
+  "formatter": "language_server",
+  "format_on_save": "on",
   "lsp": {
     "nixd": {
       "initialization_options": {
@@ -22,16 +28,8 @@
       }
     }
   },
-  "enable_language_server": true,
-  "language_servers": ["!eslint", "!deno", "..."],
-  "formatter": "language_server",
-  "format_on_save": "on",
   "languages": {
     "JSON": {
-      "format_on_save": "on",
-      "prettier": {
-        "allowed": false
-      },
       "formatter": [
         {
           "language_server": {
@@ -41,10 +39,6 @@
       ]
     },
     "JSONC": {
-      "format_on_save": "on",
-      "prettier": {
-        "allowed": false
-      },
       "formatter": [
         {
           "language_server": {
@@ -54,10 +48,6 @@
       ]
     },
     "Markdown": {
-      "format_on_save": "on",
-      "prettier": {
-        "allowed": false
-      },
       "formatter": [
         {
           "language_server": {
@@ -67,9 +57,16 @@
       ]
     },
     "Nix": {
-      "language_servers": ["nixd", "nil"],
-      "format_on_save": "on",
-      "formatter": "language_server"
+      "language_servers": ["nixd", "nil"]
+    },
+    "YAML": {
+      "formatter": [
+        {
+          "language_server": {
+            "name": "oxfmt"
+          }
+        }
+      ]
     }
   }
 }
