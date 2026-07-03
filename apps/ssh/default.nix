@@ -9,9 +9,9 @@ in
 
     enableDefaultConfig = false;
 
-    matchBlocks."*" = {
-      identityAgent = "${sshAuthSock}";
-      extraOptions.IPQoS = "0";
+    settings."*" = {
+      IdentityAgent = "${sshAuthSock}";
+      IPQoS = "0";
     };
   };
 
