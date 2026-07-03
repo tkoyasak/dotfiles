@@ -1,5 +1,5 @@
-// Nix language supprt: https://github.com/zed-extensions/nix
-// Oxc supprt: https://github.com/oxc-project/oxc-zed
+// Nix language support: https://github.com/zed-extensions/nix
+// Oxc support: https://github.com/oxc-project/oxc-zed
 {
   "enable_language_server": true,
   "language_servers": ["nixd", "nil", "oxfmt", "!eslint", "!deno", "..."],
