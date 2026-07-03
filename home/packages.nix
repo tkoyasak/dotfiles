@@ -21,18 +21,16 @@
       # for ad-hoc CLI use outside `nix develop`.
       ast-grep
       bat
+      betterleaks
       cursor-agent
       defuddle
-      entire
+      dust
       fd
       ffmpeg
       gh
       ghq
-      gitleaks
       jq
       just
-      lazygit
-      lazyjj
       opencode
       pinact
       pkfire

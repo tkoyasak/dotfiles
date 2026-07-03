@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 {
   programs.jujutsu = {
     enable = true;
@@ -12,4 +12,6 @@
       lazyjj = { };
     };
   };
+
+  home.packages = [ pkgs.lazyjj ];
 }
