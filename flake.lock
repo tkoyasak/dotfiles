@@ -377,6 +377,26 @@
         "type": "github"
       }
     },
+    "mcp-servers-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1782999098,
+        "narHash": "sha256-J1JY7ao5KLleBM5w4hbT7PPz3B13D6lllawljtWkKhk=",
+        "owner": "natsukium",
+        "repo": "mcp-servers-nix",
+        "rev": "727bd6e871558049ee490a99dbca905270f1670c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "natsukium",
+        "repo": "mcp-servers-nix",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -530,6 +550,7 @@
         "hunk": "hunk",
         "llm-agents": "llm-agents",
         "mattpocock-skills": "mattpocock-skills",
+        "mcp-servers-nix": "mcp-servers-nix",
         "nix-darwin": "nix-darwin",
         "nix-vite-plus": "nix-vite-plus",
         "nixpkgs": "nixpkgs_2",

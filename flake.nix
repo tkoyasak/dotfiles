@@ -47,6 +47,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    mcp-servers-nix = {
+      url = "github:natsukium/mcp-servers-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     pkfire = {
       # Pinned: 0.12.0+ (rev 0019a4df) restricts meta.platforms to
       # aarch64-darwin only, which breaks eval on this x86_64-darwin host.

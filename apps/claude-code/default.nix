@@ -3,6 +3,9 @@
   programs.claude-code = {
     enable = true;
 
+    # Consume the shared programs.mcp.servers registry (see apps/mcp).
+    enableMcpIntegration = true;
+
     # configDir != upstream default (~/.claude) makes the module
     # auto-export CLAUDE_CONFIG_DIR.
     configDir = "${config.xdg.configHome}/claude";
