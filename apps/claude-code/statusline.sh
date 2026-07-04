@@ -59,32 +59,34 @@ else
   line1="${BOLD}${model}${RESET}"
 fi
 
-if [ -n "$used" ]; then
-  pct=$(printf '%.0f' "$used")
-  bar=$(make_bar "$pct")
-  line1="${line1} | Context ${bar} ${pct}%"
-fi
+# Always render the context bar, defaulting to 0% when unavailable
+pct=$(printf '%.0f' "${used:-0}")
+bar=$(make_bar "$pct")
+line1="${line1} | Context ${bar} ${pct}%"
 
-if [ -n "$five_hour" ]; then
-  pct=$(printf '%.0f' "$five_hour")
-  bar=$(make_bar "$pct")
-  segment="5H ${bar} ${pct}%"
-  if [ -n "$five_hour_reset" ]; then
-    segment="${segment} ($(format_reset "$five_hour_reset"))"
-  fi
-  line1="${line1} | ${segment}"
+# Always render the 5H bar, defaulting to 0% when unavailable
+pct=$(printf '%.0f' "${five_hour:-0}")
+bar=$(make_bar "$pct")
+segment="5H ${bar} ${pct}%"
+if [ -n "$five_hour_reset" ]; then
+  segment="${segment} ($(format_reset "$five_hour_reset"))"
 fi
+line1="${line1} | ${segment}"
 
-if [ -n "$seven_day" ]; then
-  pct=$(printf '%.0f' "$seven_day")
-  bar=$(make_bar "$pct")
-  segment="7D ${bar} ${pct}%"
-  if [ -n "$seven_day_reset" ]; then
-    segment="${segment} ($(format_reset "$seven_day_reset"))"
-  fi
-  line1="${line1} | ${segment}"
+# Always render the 7D bar, defaulting to 0% when unavailable
+pct=$(printf '%.0f' "${seven_day:-0}")
+bar=$(make_bar "$pct")
+segment="7D ${bar} ${pct}%"
+if [ -n "$seven_day_reset" ]; then
+  segment="${segment} ($(format_reset "$seven_day_reset"))"
 fi
+line1="${line1} | ${segment}"
 
-# Line 2: cwd
+# Line 2: <branch>: <cwd> (branch omitted when not in a git repo)
 echo -e "${line1}"
-echo -e "${cwd}"
+branch=$(git -C "$cwd" branch --show-current 2>/dev/null)
+if [ -n "$branch" ]; then
+  echo -e "${branch}: ${cwd}"
+else
+  echo -e "${cwd}"
+fi
