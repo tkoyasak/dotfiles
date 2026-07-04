@@ -14,6 +14,7 @@ BOLD='\033[1m'
 GREEN='\033[32m'
 YELLOW='\033[33m'
 RED='\033[31m'
+GRAY='\033[90m'
 RESET='\033[0m'
 
 make_bar() {
@@ -28,6 +29,20 @@ make_bar() {
   while [ $i -lt $filled ]; do bar="${bar}▓"; i=$((i+1)); done
   while [ $i -lt $width ]; do bar="${bar}░"; i=$((i+1)); done
   echo "${bar_color}${bar}${RESET}"
+}
+
+# Render a "[bar] N%" meter from a possibly-empty percentage. Keeps the bar
+# shape so the layout never shifts, but a missing value renders a dim empty bar
+# with "--%" so no-data is visually distinct from a real 0%.
+make_meter() {
+  local raw=$1
+  if [ -z "$raw" ]; then
+    echo "${GRAY}░░░░░░░░ --%${RESET}"
+  else
+    local pct
+    pct=$(printf '%.0f' "$raw")
+    echo "$(make_bar "$pct") ${pct}%"
+  fi
 }
 
 # Format seconds-until-reset as compact "Xh Ym" / "Xd Yh" / "Xm"
@@ -59,24 +74,18 @@ else
   line1="${BOLD}${model}${RESET}"
 fi
 
-# Always render the context bar, defaulting to 0% when unavailable
-pct=$(printf '%.0f' "${used:-0}")
-bar=$(make_bar "$pct")
-line1="${line1} | Context ${bar} ${pct}%"
+# Always render the context meter (shows "--%" when unavailable)
+line1="${line1} | Context $(make_meter "$used")"
 
-# Always render the 5H bar, defaulting to 0% when unavailable
-pct=$(printf '%.0f' "${five_hour:-0}")
-bar=$(make_bar "$pct")
-segment="5H ${bar} ${pct}%"
+# Always render the 5H meter (shows "--%" when unavailable)
+segment="5H $(make_meter "$five_hour")"
 if [ -n "$five_hour_reset" ]; then
   segment="${segment} ($(format_reset "$five_hour_reset"))"
 fi
 line1="${line1} | ${segment}"
 
-# Always render the 7D bar, defaulting to 0% when unavailable
-pct=$(printf '%.0f' "${seven_day:-0}")
-bar=$(make_bar "$pct")
-segment="7D ${bar} ${pct}%"
+# Always render the 7D meter (shows "--%" when unavailable)
+segment="7D $(make_meter "$seven_day")"
 if [ -n "$seven_day_reset" ]; then
   segment="${segment} ($(format_reset "$seven_day_reset"))"
 fi
