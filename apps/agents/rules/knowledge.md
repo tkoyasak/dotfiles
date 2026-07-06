@@ -9,7 +9,10 @@ loudly when it does. By kind:
 - **Decision between alternatives** (why this shape and not another) → the
   project's decision log (e.g. an ADR dir) if it has one; otherwise the
   commit message. A test can only assert what holds, never why the
-  alternative was rejected.
+  alternative was rejected. Write an ADR as explicit Status / Context / Decision /
+  Consequences sections, Status carrying the decision date
+  (`Accepted (2026-07-06).`); the consequences name what was rejected and
+  what the choice costs.
 - **Empirical finding** that would need re-measuring to rediscover
   (benchmarks, browser quirks) → the project's write-up home (e.g.
   `docs/issues/`) if it has one; otherwise the PR description.
