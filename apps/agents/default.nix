@@ -39,11 +39,14 @@
         input = "mattpocock-skills";
         subdir = "skills/engineering";
       };
-      # Uncomment once apps/agents/skills/ has at least one SKILL.md.
-      # local = {
-      #   path = ./.;
-      #   subdir = "skills";
-      # };
+      # idPrefix keeps discovered IDs (`local/<name>`) from colliding with
+      # upstream sources at discovery time; skills.explicit re-exposes the
+      # ones that shadow an upstream skill under the flat ID.
+      local = {
+        path = ./.;
+        subdir = "skills";
+        idPrefix = "local";
+      };
     };
 
     skills = {
@@ -67,7 +70,6 @@
         # mattpocock-engineering
         "codebase-design"
         "diagnosing-bugs"
-        "domain-modeling"
         "grill-with-docs"
         "prototype"
         "tdd"
@@ -76,10 +78,13 @@
       # Rename a skill's exposed ID (the attr key is the new ID; `path` names
       # the source's original dir). Drop the original from `enable` above,
       # otherwise both IDs get installed.
-      # explicit.<new-id> = {
-      #   from = "<source>";
-      #   path = "<original-id>";
-      # };
+      # Fork of mattpocock's domain-modeling: the glossary lives at
+      # docs/agents/glossary.md per rules/knowledge.md, not root CONTEXT.md.
+      # Shadows the upstream skill, which is left out of `enable` above.
+      explicit.domain-modeling = {
+        from = "local";
+        path = "domain-modeling";
+      };
     };
 
     targets = {
