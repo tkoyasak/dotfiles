@@ -47,16 +47,17 @@
     };
 
     skills = {
-      # Existing sources stay opt-in-all. mattpocock skills are flat IDs (the
-      # skill names) thanks to the per-category sources above, so we whitelist
-      # the wanted ones directly.
-      enableAll = [
-        "ast-grep"
-        "hunk"
-        "obsidian"
-        "pkfire"
-      ];
+      # Every enabled skill is whitelisted by its flat ID, so the full set is
+      # visible here rather than hidden behind a source-wide `enableAll`.
       enable = [
+        # ast-grep
+        "ast-grep"
+        # hunk
+        "hunk-review"
+        # obsidian (kepano/obsidian-skills)
+        "defuddle"
+        # pkfire
+        "pkfire"
         # mattpocock-productivity
         "grill-me"
         "grilling"
@@ -71,6 +72,14 @@
         "prototype"
         "tdd"
       ];
+
+      # Rename a skill's exposed ID (the attr key is the new ID; `path` names
+      # the source's original dir). Drop the original from `enable` above,
+      # otherwise both IDs get installed.
+      # explicit.<new-id> = {
+      #   from = "<source>";
+      #   path = "<original-id>";
+      # };
     };
 
     targets = {
