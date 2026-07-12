@@ -1,20 +1,29 @@
 # Knowledge Placement
 
 Durable knowledge goes where it either cannot desync from the code or fails
-loudly when it does. Decide in this order:
+loudly when it does.
+
+```
+CLAUDE.md      index over docs/agents/ + inline rules an agent can't look up
+docs/
+├── adr/       immutable decisions — Context/Decision/Consequences, dated
+├── findings/  immutable empirical findings / durable root causes, dated
+└── agents/    current-state working context — the only editable prose home
+    └── glossary.md
+```
+
+Decide in this order:
 
 - **Executable invariant** → a test, not a comment. A stale comment lies
   silently; a test fails. Put the _why_ in the test name so a failing test
   explains itself instead of getting "fixed" by weakening the assertion.
 - **A decision between alternatives** (why this shape and not another) →
   `docs/adr/`, one file per decision — Context / Decision / Consequences,
-  carrying the date it was decided. **Immutable**: written when the decision
-  is made and never edited afterward. This is _not_ the classic living ADR —
-  there is no status lifecycle and no supersession link. When a decision is
-  overturned, write a _new_ ADR and update the `docs/agents/` doc it affects;
-  the old ADR stays as the honest record of what was decided then. Current
-  truth is never read from `docs/adr/` — only from `docs/agents/` (below) — so
-  an immutable decision log never needs maintenance and can never desync.
+  carrying the date it was decided. **Immutable**: written when the decision is
+  made, never edited after. Not the classic living ADR — no status lifecycle,
+  no supersession link. When a decision is overturned, write a _new_ ADR and
+  update the `docs/agents/` doc it affects; the old ADR stays as the honest
+  record of what was decided then.
 - **An empirical finding** that would need re-measuring to rediscover (a
   benchmark, a browser quirk) or a **durable root cause** a bug taught you →
   `docs/findings/`, one file per finding — immutable, carrying its date, light
@@ -24,18 +33,16 @@ loudly when it does. Decide in this order:
   `docs/agents/`, one topic per file — the AI agent's working context, and the
   _only_ editable prose home. It holds the current map and nothing else: the
   domain glossary (`docs/agents/glossary.md`), the content model, the
-  architecture, the working rules. It is the single source of current truth,
-  so the frozen logs are never navigated to learn the present. This is also
-  the only home where prose can desync silently — but the trade is deliberate:
-  the frozen logs can't desync because they're never touched, and this one
-  living surface is shrunk to the irreducible minimum and kept checkable
-  against the code. Three constraints hold that line:
+  architecture, the working rules. It is the single source of current truth:
+  the present is read only from here, never from the frozen logs (`docs/adr/`,
+  `docs/findings/`). It is also the only home where prose can desync from the
+  code silently, so three constraints keep it minimal and checkable:
   - **Current state only.** No why, no history, no measurement — those are
     frozen in `docs/adr/` and `docs/findings/`.
   - **Regenerable, not a scratchpad.** Everything here is reconstructable from
-    the code plus the frozen logs. It is not a session log, a TODO list, or a
-    home for one-of-a-kind facts. If it couldn't be regenerated, it belongs in
-    a frozen log.
+    the code plus the frozen logs — not a session log, a TODO list, or a home
+    for one-of-a-kind facts. If it couldn't be regenerated, it belongs in a
+    frozen log.
   - **Minimal.** Only load-bearing prose an agent needs before touching the
     code.
 - **Runtime constraint** neither derivable from the code nor worth a test
@@ -54,8 +61,8 @@ self-evident changes.
 Two boundaries:
 
 - This layout is for repos I own. In a repo that doesn't follow it, don't
-  impose it uninvited: no decision log → rationale goes in the commit
-  message; no write-up home → the PR description.
-- Project truths belong in the repo (CLAUDE.md as a short index, details in
-  the docs it points to), not in per-project memory. Memory holds the user's
+  impose it uninvited: no decision log → rationale goes in the commit message;
+  no write-up home → the PR description.
+- Project truths belong in the repo (CLAUDE.md as a short index, details in the
+  docs it points to), not in per-project memory. Memory holds the user's
   preferences and workflow, not facts the repo already records.
