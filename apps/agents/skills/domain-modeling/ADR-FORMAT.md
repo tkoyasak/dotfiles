@@ -10,7 +10,7 @@ Create the directory lazily — only when the first ADR is needed.
 ```md
 # {Short title of the decision}
 
-Decided 2026-07-12.
+Decided {YYYY-MM-DD}.
 
 ## Context
 
