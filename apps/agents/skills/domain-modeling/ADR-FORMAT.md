@@ -1,6 +1,7 @@
 # ADR Format
 
-ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`,
+An ADR records one decision — why the code took this shape and not another.
+ADRs live in `docs/adr/` with sequential numbering: `0001-slug.md`,
 `0002-slug.md`, etc. Scan for the highest existing number and increment.
 Create the directory lazily — only when the first ADR is needed.
 
@@ -9,9 +10,7 @@ Create the directory lazily — only when the first ADR is needed.
 ```md
 # {Short title of the decision}
 
-## Status
-
-Accepted (2026-07-06).
+Decided 2026-07-12.
 
 ## Context
 
@@ -28,18 +27,28 @@ obvious answer isn't free.}
 valuable as the yes-s.}
 ```
 
-Always the four explicit sections — Status / Context / Decision /
-Consequences. Keep each short; an ADR is still a one-screen document.
+The only metadata is the decision date, one line under the title. There is no
+status field and no supersession link — the directory is immutable by
+convention, and current truth lives in `docs/agents/`, not here (see below).
+Always the three sections — Context / Decision / Consequences. Keep each
+short; an ADR is still a one-screen document.
 
-## Status & lifecycle
+## Immutable, and not the current-state surface
 
-ADRs are living documents: when a decision materially changes, rename and
-rewrite the ADR rather than appending amendments or supersession chains —
-git is the history. So Status is normally `Accepted`, carrying the date the
-decision was made or last materially revised (`Accepted (2026-07-06).`).
-`Proposed` marks a decision the code doesn't implement yet.
+An ADR is a historical record, not a living document. Write it when the
+decision is made and **never edit it afterward** — not its Decision, not a
+status, not a supersession note.
 
-## When to offer an ADR
+When a later decision overturns this one, do **not** touch this ADR. Write a
+_new_ ADR and update the `docs/agents/` doc it affects. This ADR stays as the
+honest account of what was decided when it was written; the new one records
+what was decided later. Current truth is never read from `docs/adr/` — it is
+read from `docs/agents/`, the single editable current-state surface. That is
+why an immutable decision log never desyncs and never needs maintenance:
+nobody reads it to learn the present, so a stale-looking old ADR is simply
+history, not a lie about now.
+
+## When to write an ADR
 
 All three of these must be true:
 

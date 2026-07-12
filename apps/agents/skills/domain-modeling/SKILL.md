@@ -9,22 +9,22 @@ Actively build and sharpen the project's domain model as you design. This is the
 
 ## File structure
 
-Docs follow the knowledge-placement rule (see the `knowledge.md` global rule): why → `docs/adr/`, measurements → `docs/issues/`, everything else an agent needs → `docs/agents/`. This skill owns two of those homes:
+Docs follow the knowledge-placement rule (see the `knowledge.md` global rule): decisions → `docs/adr/` (immutable), everything an agent needs before touching the code → `docs/agents/` (the only editable prose home). This skill owns two homes — the glossary in `docs/agents/`, and the decision records in `docs/adr/`:
 
 ```
 /
-├── CLAUDE.md                          ← index + look-up-proof rules only
+├── CLAUDE.md                          ← index over docs/agents/ + look-up-proof rules
 ├── docs/
 │   ├── agents/
 │   │   ├── glossary.md                ← the domain glossary (this skill)
-│   │   └── …                          ← other agent-facing prose
+│   │   └── …                          ← other current-state prose (editable)
 │   └── adr/
-│       ├── 0001-event-sourced-orders.md
+│       ├── 0001-event-sourced-orders.md   ← immutable, never edited
 │       └── 0002-postgres-for-write-model.md
 └── src/
 ```
 
-Create files lazily — only when you have something to write. If no `docs/agents/glossary.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed. When creating either, add its one-line pointer to the CLAUDE.md docs index.
+Create files lazily — only when you have something to write. If no `docs/agents/glossary.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed. When creating a glossary or the first agents-facing doc, add its one-line pointer to the CLAUDE.md docs index. ADRs aren't indexed in CLAUDE.md and aren't pointed at from `docs/agents/` — they're an immutable log discovered by topic; `docs/agents/` carries the current state on its own.
 
 A repo may still have a legacy root `CONTEXT.md` — treat it as the glossary and offer to move it to `docs/agents/glossary.md`.
 
@@ -54,10 +54,10 @@ The glossary should be totally devoid of implementation details. Do not treat it
 
 ### Offer ADRs sparingly
 
-Only offer to create an ADR when all three are true:
+Only offer to record an ADR when all three are true:
 
 1. **Hard to reverse** — the cost of changing your mind later is meaningful
 2. **Surprising without context** — a future reader will wonder "why did they do it this way?"
 3. **The result of a real trade-off** — there were genuine alternatives and you picked one for specific reasons
 
-If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+If any of the three is missing, skip it. An ADR is written once and immutable — never a living document, never rewritten. When a later decision overturns it, write a new ADR and update the `docs/agents/` doc rather than editing the old one. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
