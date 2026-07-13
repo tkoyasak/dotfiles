@@ -26,6 +26,10 @@
         input = "pkfire";
         subdir = "skills";
       };
+      shadcn-improve = {
+        input = "shadcn-improve-skill";
+        subdir = "skills";
+      };
       # mattpocock/skills is laid out as skills/<category>/<name>/SKILL.md.
       # agent-skills-nix turns a skill's discovered ID into its on-disk path,
       # and Claude Code only finds skills at the skills-root top level. So we
@@ -61,6 +65,8 @@
         "defuddle"
         # pkfire
         "pkfire"
+        # shadcn-improve
+        "improve"
         # mattpocock-productivity
         "grill-me"
         "grilling"
