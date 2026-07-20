@@ -6,48 +6,74 @@ loudly when it does.
 ```
 CLAUDE.md      index over docs/agents/ + inline rules an agent can't look up
 docs/
-├── adr/       immutable decisions — Context/Decision/Consequences, dated
-├── findings/  immutable empirical findings / durable root causes, dated
+├── adr/       frozen decisions — Context/Decision/Consequences, dated
+├── findings/  frozen empirical findings / durable root causes, dated
 └── agents/    current-state working context — the only editable prose home
     └── glossary.md
 ```
 
-Decide in this order:
+Files in `docs/adr/` and `docs/findings/` are named `YYYY-MM-DD-slug.md`, so
+they sort by date and grep by topic.
+
+**Frozen means the substance is frozen.** An ADR or finding is written once
+and its body never rewritten — it stays the honest record of what was decided
+or observed then. Two after-the-fact edits are allowed, because a stale frozen
+file that looks current lies to whoever greps into it:
+
+- a one-line status marker at the top — `Superseded by: <file>` on an
+  overturned ADR, `Invalidated by: <file>` on a finding that no longer holds;
+- editorial fixes (typos, broken paths) that change no meaning.
+
+Decide placement by kind. Only the first rule below is a precedence rule; the
+rest are disjoint homes, and knowledge that spans kinds is split across them
+with cross-references (a benchmark that motivated a decision: a finding, plus
+an ADR citing it).
 
 - **Executable invariant** → a test, not a comment. A stale comment lies
-  silently; a test fails. Put the _why_ in the test name so a failing test
-  explains itself instead of getting "fixed" by weakening the assertion.
+  silently; a test fails. Put the _why_ in the test name, or in a comment
+  inside the test when the name gets cramped, so a failing test explains
+  itself instead of getting "fixed" by weakening the assertion.
 - **A decision between alternatives** (why this shape and not another) →
-  `docs/adr/`, one file per decision — Context / Decision / Consequences,
-  carrying the date it was decided. **Immutable**: written when the decision is
-  made, never edited after. Not the classic living ADR — no status lifecycle,
-  no supersession link. When a decision is overturned, write a _new_ ADR and
-  update the `docs/agents/` doc it affects; the old ADR stays as the honest
-  record of what was decided then.
+  `docs/adr/`, one file per decision — Context / Decision / Consequences.
+  Threshold: a decision earns an ADR when a future reader might plausibly
+  re-litigate it; a choice whose diff explains itself goes in the commit
+  message. When a decision is overturned, one change does all three: write
+  the new ADR, mark the old one `Superseded by:`, and update the
+  `docs/agents/` doc it governs.
 - **An empirical finding** that would need re-measuring to rediscover (a
   benchmark, a browser quirk) or a **durable root cause** a bug taught you →
-  `docs/findings/`, one file per finding — immutable, carrying its date, light
-  freeform (what was observed → what it means). A routine bugfix whose diff
-  explains itself needs no finding; git already holds it.
+  `docs/findings/`, one file per finding — light freeform (what was observed
+  → what it means). A routine bugfix whose diff explains itself needs no
+  finding; git already holds it. When a re-measurement contradicts a finding,
+  write the new finding and mark the old one `Invalidated by:`.
 - **Current-state context an agent needs before touching the code** →
-  `docs/agents/`, one topic per file — the AI agent's working context, and the
-  _only_ editable prose home. It holds the current map and nothing else: the
-  domain glossary (`docs/agents/glossary.md`), the content model, the
-  architecture, the working rules. It is the single source of current truth:
-  the present is read only from here, never from the frozen logs (`docs/adr/`,
-  `docs/findings/`). It is also the only home where prose can desync from the
-  code silently, so three constraints keep it minimal and checkable:
-  - **Current state only.** No why, no history, no measurement — those are
-    frozen in `docs/adr/` and `docs/findings/`.
-  - **Regenerable, not a scratchpad.** Everything here is reconstructable from
-    the code plus the frozen logs — not a session log, a TODO list, or a home
-    for one-of-a-kind facts. If it couldn't be regenerated, it belongs in a
-    frozen log.
+  `docs/agents/`, one topic per file — the AI agent's working context, and
+  the _only_ editable prose home. It holds the current map: the domain
+  glossary (`docs/agents/glossary.md`), the content model, the architecture,
+  the working rules. It is the single source of current truth: the present is
+  read from here, never from the frozen logs. It is also the only home that
+  can desync from the code silently, so three constraints keep it checkable:
+  - **Current state only, citing its sources.** No why, no history, no
+    measurement content — those stay frozen in the logs. Instead, each doc
+    cites the ADRs that govern it and the findings it currently relies on.
+    The citations give current truth an address: a frozen file that is cited
+    is load-bearing, an uncited one is history — and an overturn that forgot
+    to propagate shows up as a doc citing a superseded ADR.
+  - **Regenerable, not a scratchpad.** Everything here is reconstructable
+    from the code plus the frozen logs — not a session log, a TODO list, or
+    a home for one-of-a-kind facts. One exception: the glossary is a primary
+    source, holding domain meaning that lives in people's heads rather than
+    the code — definitions only, no narrative.
   - **Minimal.** Only load-bearing prose an agent needs before touching the
     code.
 - **Runtime constraint** neither derivable from the code nor worth a test
   (e.g. which library owns a DOM property) → one line of comment where it
   bites, pointing at the doc if one exists.
+
+The desync check rides on review: a change that adds an ADR or a finding also
+updates the `docs/agents/` doc it affects — or says explicitly that none
+does. That review moment is the only point where the editable home gets
+reconciled with the frozen logs; don't let it pass silently.
 
 CLAUDE.md is an index over `docs/agents/` (one line + pointer each) plus,
 inline, only the rules an agent could violate without ever thinking to look
