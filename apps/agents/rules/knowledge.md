@@ -12,8 +12,9 @@ docs/
     └── glossary.md
 ```
 
-Files in `docs/adr/` and `docs/findings/` are named `YYYY-MM-DD-slug.md`, so
-they sort by date and grep by topic.
+Files in `docs/adr/` and `docs/findings/` are named `NNNN-slug.md` — a
+zero-padded sequence number — so they sort in creation order and grep by
+topic.
 
 **Frozen means the substance is frozen.** An ADR or finding is written once
 and its body never rewritten — it stays the honest record of what was decided
