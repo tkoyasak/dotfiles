@@ -49,7 +49,7 @@
       "Portal" = 1436994560;
       "Reeder" = 6475002485;
       "Reeder Classic" = 1529448980;
-      "RunCat" = 1429033973;
+      "RunCat Neo" = 6757801838;
       "Slack" = 803453959;
       "Spark" = 1176895641;
       # "Toggl Track" = 1291898086;
