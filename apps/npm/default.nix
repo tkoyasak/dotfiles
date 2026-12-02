@@ -4,15 +4,12 @@ let
   yamlFormat = pkgs.formats.yaml { };
 in
 {
-  home.packages = [
-    pkgs.pnpm
-    pkgs.deno
-  ];
+  # node, bun, deno and pnpm are installed via mise (see apps/mise).
 
   # --- npm ---
   programs.npm = {
     enable = true;
-    package = pkgs.nodejs_24;
+    package = null;
 
     # https://docs.npmjs.com/cli/v11/using-npm/config
     settings = {
@@ -33,6 +30,9 @@ in
   # --- bun ---
   programs.bun = {
     enable = true;
+    package = null;
+    # Needs a package for the lockb textconv; bun.lock is text anyway.
+    enableGitIntegration = false;
 
     # https://bun.com/docs/runtime/bunfig
     settings = {

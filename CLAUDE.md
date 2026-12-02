@@ -32,8 +32,8 @@ nix run .#help     # List all available commands
   - `apps.nix` — Homebrew `brews` / `casks` / `masApps`.
   - `home-manager.nix` — wires home-manager into nix-darwin and imports `../home`.
   - `host-users.nix` — user account / `system.primaryUser`.
-  - `overlays.nix` — nixpkgs overlays (brew-nix, rust-overlay, helix) plus
-    custom packages (`roots`, `pkfire`).
+  - `overlays.nix` — nixpkgs overlays (brew-nix, helix) plus
+    custom packages (`pkfire`).
   - `system.nix` — `nix.enable = false` (Nix is managed by Determinate Nix; edit
     `/etc/nix/nix.custom.conf` to configure the daemon).
   - `_*.nix` files are gitignored / machine-local; don't rely on them.
@@ -62,12 +62,19 @@ reads every entry under `apps/`), so no manual wiring is needed.
     EXAMPLE_HOME = "${config.xdg.dataHome}/<name>";
   };
 
-  # PATH additions work via home.sessionPath (see apps/go, apps/rust-bin).
+  # PATH additions work via home.sessionPath (see apps/go, apps/rust).
   home.sessionPath = [ "${config.xdg.dataHome}/<name>/bin" ];
 }
 ```
 
 ## Conventions
+
+### Global CLIs come from mise where upstream ships an Intel binary
+
+nixpkgs stops building x86_64-darwin after 26.05, so global CLIs/runtimes are
+installed by mise (`apps/mise` `globalConfig.tools`), and their `apps/<tool>`
+modules set `package = null` (or wire shell init by hand when the module needs a
+package). Only tools without an upstream x86_64-darwin release stay in nixpkgs.
 
 ### Dev toolchains live in devShells, not global packages
 

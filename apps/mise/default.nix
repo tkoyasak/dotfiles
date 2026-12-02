@@ -15,9 +15,13 @@
   # each repo's flake devShell via direnv (see CLAUDE.md) — mise is not a
   # replacement for that.
   #
-  # Migration is incremental: move a tool out of nixpkgs (home.packages or
-  # apps/<tool>) into globalConfig.tools below only once its nixpkgs build
-  # goes stale. Nothing is migrated yet.
+  # Every global CLI with an upstream x86_64-darwin release lives here; tools
+  # configured by an apps/<tool> module set `package = null` there (or, where
+  # the module requires a package, drop it and init the shell by hand).
+  # Still on nixpkgs, for lack of an Intel macOS binary upstream or because
+  # the nix build is deliberate: mise itself, git, direnv, atuin, delta, eza,
+  # fd, lazyjj, helix (flake overlay), and the rest of
+  # home/packages.nix.
   programs.mise = {
     enable = true;
 
@@ -26,8 +30,49 @@
 
     globalConfig = {
       tools = {
-        # e.g. ripgrep = "latest";
+        # Runtimes (apps/go, apps/npm, apps/rust)
+        bun = "latest";
+        deno = "latest";
+        go = "latest";
+        node = "26";
+        rust = {
+          version = "stable";
+          components = "rust-src,rust-analyzer,clippy,rustfmt,llvm-tools-preview";
+          targets = "wasm32-unknown-unknown";
+        };
+        # aqua's registry entry lacks darwin/amd64, but upstream releases ship
+        # a standalone pnpm-darwin-x64 binary.
+        "github:pnpm/pnpm" = "latest";
+
+        # Configured by apps/<tool> modules
         claude-code = "latest";
+        codex = "latest";
+        fzf = "latest";
+        jujutsu = "latest";
+        lazygit = "latest";
+        starship = "latest";
+        television = "latest";
+        tmux = "latest";
+        uv = "latest";
+        yazi = "latest";
+        zellij = "latest";
+        zoxide = "latest";
+
+        # Plain CLIs
+        ast-grep = "latest";
+        bat = "latest";
+        betterleaks = "latest";
+        dust = "latest";
+        gh = "latest";
+        ghq = "latest";
+        jq = "latest";
+        just = "latest";
+        opencode = "latest";
+        pinact = "latest";
+        "github:dalance/procs" = "latest";
+        ripgrep = "latest";
+        "github:k1LoW/roots" = "latest";
+        "github:cachix/secretspec" = "latest";
       };
     };
   };
