@@ -30,7 +30,6 @@
     casks = [
       "arc"
       "bitwarden"
-      "cmux"
       "brave-browser"
       "claude"
       "cloudflare-warp"
