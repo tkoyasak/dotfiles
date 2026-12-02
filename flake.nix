@@ -37,16 +37,6 @@
       inputs.rust-overlay.follows = "rust-overlay";
     };
 
-    nix-vite-plus = {
-      url = "github:ryoppippi/nix-vite-plus";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    hunk = {
-      url = "github:modem-dev/hunk";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     mcp-servers-nix = {
       url = "github:natsukium/mcp-servers-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -57,15 +47,6 @@
       # aarch64-darwin only, which breaks eval on this x86_64-darwin host.
       url = "github:mizchi/pkfire/e43ea1ce8329524a763f9c145161a5489e1463b9";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    llm-agents = {
-      url = "github:numtide/llm-agents.nix";
-      # Intentionally NOT following nixpkgs so cache.numtide.com hits.
-      # Treefmt/flake-parts can still follow root since they don't affect
-      # the store paths of the cached packages.
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.flake-parts.follows = "flake-parts";
     };
 
     agent-skills = {

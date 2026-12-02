@@ -3,11 +3,17 @@
   nixpkgs = {
     config.allowUnfree = true;
 
+    # pnpm 10.34.0 is only pulled as a build-time dep of an mcp-servers-nix
+    # server (pnpmDeps fetcher), not a runtime tool. Its CVEs don't
+    # meaningfully affect a sandboxed fixed-output build, so permit it.
+    config.permittedInsecurePackages = [
+      "pnpm-10.34.0"
+    ];
+
     overlays = [
       inputs.brew-nix.overlays.default
       inputs.rust-overlay.overlays.default
       inputs.helix.overlays.default
-      inputs.nix-vite-plus.overlays.default
 
       # roots: use the prebuilt x86_64-darwin release zip (skip Go build +
       # vendorHash churn). https://github.com/k1LoW/roots/releases
@@ -44,23 +50,11 @@
         pkfire = inputs.pkfire.packages.${prev.stdenv.hostPlatform.system}.default;
       })
 
-      # See available tools at https://github.com/numtide/llm-agents.nix
-      (final: prev: {
-        inherit (inputs.llm-agents.packages.${prev.stdenv.hostPlatform.system})
-          # coding agents
-          # amp
-          claude-code
-          claude-agent-acp
-          coderabbit-cli
-          # codex
-          cursor-agent
-          # gemini-cli
-          opencode
-
-          # tools
-          # hunk
-          ;
-      })
+      # llm-agents overlay removed: upstream dropped x86_64-darwin outputs, so
+      # `inputs.llm-agents.packages.x86_64-darwin` no longer evaluates here.
+      # claude-code / claude-agent-acp / opencode now come straight from
+      # nixpkgs. coderabbit-cli and cursor-agent (not in nixpkgs) were dropped
+      # — cursor-agent isn't used; coderabbit-cli was already unreferenced.
     ];
   };
 }
