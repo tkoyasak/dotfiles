@@ -1,6 +1,5 @@
 {
   lib,
-  pkgs,
   config,
   ...
 }:
@@ -102,6 +101,4 @@
       "**/.claude/settings.local.json"
     ];
   };
-
-  home.packages = [ pkgs.lazygit ];
 }

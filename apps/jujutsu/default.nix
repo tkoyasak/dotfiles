@@ -2,6 +2,7 @@
 {
   programs.jujutsu = {
     enable = true;
+    package = null; # installed via mise
 
     settings = {
       user = {

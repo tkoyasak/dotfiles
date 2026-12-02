@@ -2,6 +2,7 @@
 {
   programs.uv = {
     enable = true;
+    package = null; # installed via mise
 
     settings = {
       exclude-newer = "7 days";

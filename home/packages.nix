@@ -17,27 +17,13 @@
       # flake.nix devShell, auto-loaded via direnv. The dotfiles repo
       # itself follows the same rule — see flake-module.nix's
       # devShells.default + .envrc.
-      # Exception: gitleaks is also wired via git-hooks.nix but kept here
-      # for ad-hoc CLI use outside `nix develop`.
-      ast-grep
-      bat
-      betterleaks
+      # CLIs with an upstream x86_64-darwin release come from mise instead
+      # (see apps/mise); only those without one stay here.
       defuddle
-      dust
       fd
       ffmpeg
-      gh
-      ghq
-      jq
-      just
-      opencode
-      pinact
       pkfire
-      procs
       python3
-      ripgrep
-      roots
-      secretspec
       xdg-ninja
       zstd
 

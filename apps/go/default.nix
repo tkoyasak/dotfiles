@@ -2,6 +2,7 @@
 {
   programs.go = {
     enable = true;
+    package = null; # installed via mise
 
     env = {
       GOPATH = "${config.xdg.dataHome}/go";
