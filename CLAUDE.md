@@ -32,8 +32,8 @@ nix run .#help     # List all available commands
   - `apps.nix` — Homebrew `brews` / `casks` / `masApps`.
   - `home-manager.nix` — wires home-manager into nix-darwin and imports `../home`.
   - `host-users.nix` — user account / `system.primaryUser`.
-  - `overlays.nix` — nixpkgs overlays (brew-nix, rust-overlay, helix, nix-vite-plus)
-    plus custom packages (`roots`, `pkfire`, and `llm-agents` tools).
+  - `overlays.nix` — nixpkgs overlays (brew-nix, rust-overlay, helix) plus
+    custom packages (`roots`, `pkfire`).
   - `system.nix` — `nix.enable = false` (Nix is managed by Determinate Nix; edit
     `/etc/nix/nix.custom.conf` to configure the daemon).
   - `_*.nix` files are gitignored / machine-local; don't rely on them.

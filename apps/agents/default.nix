@@ -14,13 +14,10 @@
         input = "ast-grep-skill";
         subdir = "ast-grep/skills";
       };
-      hunk = {
-        input = "hunk";
-        subdir = "skills";
-      };
       obsidian = {
         input = "obsidian-skill";
-        subdir = "skills";
+        # Upstream moved skills from `skills/` to `plugins/obsidian/skills/`.
+        subdir = "plugins/obsidian/skills";
       };
       pkfire = {
         input = "pkfire";
@@ -59,8 +56,6 @@
       enable = [
         # ast-grep
         "ast-grep"
-        # hunk
-        "hunk-review"
         # obsidian (kepano/obsidian-skills)
         "defuddle"
         # pkfire
@@ -72,7 +67,8 @@
         "grilling"
         "handoff"
         "teach"
-        "writing-great-skills"
+        # Upstream renamed writing-great-skills -> writing-for-agents.
+        "writing-for-agents"
         # mattpocock-engineering
         "codebase-design"
         "diagnosing-bugs"

@@ -22,7 +22,6 @@
       ast-grep
       bat
       betterleaks
-      cursor-agent
       defuddle
       dust
       fd
@@ -39,7 +38,6 @@
       ripgrep
       roots
       secretspec
-      vite-plus
       xdg-ninja
       zstd
 
