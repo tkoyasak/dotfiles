@@ -2,6 +2,7 @@
 {
   programs.claude-code = {
     enable = true;
+    package = null;
 
     # Consume the shared programs.mcp.servers registry (see apps/mcp).
     enableMcpIntegration = true;

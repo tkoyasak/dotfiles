@@ -89,6 +89,14 @@
       };
     };
 
+    # The claude target is synced with `rsync --delete`, but home-manager's
+    # programs.claude-code links its MCP plugin into the same dir as
+    # skills/claude-code-home-manager; exclude it so neither clobbers the other.
+    excludePatterns = [
+      "/.system"
+      "/claude-code-home-manager"
+    ];
+
     targets = {
       agents.enable = true;
       claude = {

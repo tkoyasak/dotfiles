@@ -1,5 +1,9 @@
-{ ... }:
+{ config, ... }:
 {
+  # Shims make mise tools resolvable outside interactive shells (GUI apps,
+  # non-interactive scripts), where `mise activate` never runs.
+  home.sessionPath = [ "${config.xdg.dataHome}/mise/shims" ];
+
   # mise: user-level tool/runtime version manager, added as the escape hatch
   # for the x86_64-darwin nixpkgs EOL. nixpkgs 26.05 is the last release to
   # build Intel darwin, so after it goes out of support (end of 2026) the
@@ -23,6 +27,7 @@
     globalConfig = {
       tools = {
         # e.g. ripgrep = "latest";
+        claude-code = "latest";
       };
     };
   };
