@@ -65,10 +65,15 @@
         dust = "latest";
         gh = "latest";
         ghq = "latest";
+        # Upstream ships no x86_64-apple-darwin binary; build from crates.io.
+        "cargo:hk" = "latest";
         jq = "latest";
         just = "latest";
         opencode = "latest";
         pinact = "latest";
+        # Upstream dropped pkl-macos-amd64 after 0.32.2.
+        pkl = "0.32.2";
+        prek = "latest";
         "github:dalance/procs" = "latest";
         ripgrep = "latest";
         "github:k1LoW/roots" = "latest";
