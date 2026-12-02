@@ -137,8 +137,13 @@ in
                 # Preserve USER/HOME so `builtins.getEnv "USER"` inside the
                 # sudo'd nix-darwin evaluation still resolves to the invoking
                 # user instead of root.
+                #
+                # Use the pinned nix-darwin input's darwin-rebuild rather than
+                # `nix run nix-darwin` (the registry alias resolves to the
+                # latest nix-darwin, which dropped x86_64-darwin and so has no
+                # runnable app on this host).
                 ''
-                  sudo USER="$USER" HOME="$HOME" nix run nix-darwin -- switch --impure --flake .#${cfg.hostname}
+                  sudo USER="$USER" HOME="$HOME" ${lib.getExe inputs.nix-darwin.packages.${system}.darwin-rebuild} switch --impure --flake .#${cfg.hostname}
                 '';
             description = "Activate the system configuration";
           };
