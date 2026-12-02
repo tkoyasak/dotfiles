@@ -143,7 +143,9 @@ in
                 # latest nix-darwin, which dropped x86_64-darwin and so has no
                 # runnable app on this host).
                 ''
-                  sudo USER="$USER" HOME="$HOME" ${lib.getExe inputs.nix-darwin.packages.${system}.darwin-rebuild} switch --impure --flake .#${cfg.hostname}
+                  sudo USER="$USER" HOME="$HOME" ${
+                    lib.getExe inputs.nix-darwin.packages.${system}.darwin-rebuild
+                  } switch --impure --flake .#${cfg.hostname}
                 '';
             description = "Activate the system configuration";
           };
@@ -203,14 +205,7 @@ in
         apps = appDefs |> lib.mapAttrs (name: app: mkApp app.script app.description);
 
         pre-commit.settings.hooks = {
-          # gitleaks is not in git-hooks.nix's built-in hook set; define it inline.
-          gitleaks = {
-            enable = true;
-            name = "gitleaks";
-            description = "Detect secrets in staged changes.";
-            entry = "${lib.getExe pkgs.gitleaks} git --pre-commit --redact --staged";
-            pass_filenames = false;
-          };
+          gitleaks.enable = true;
           treefmt = {
             enable = true;
             package = psArgs.config.treefmt.build.wrapper;
