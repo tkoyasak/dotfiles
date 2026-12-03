@@ -19,6 +19,32 @@
         pkfire = inputs.pkfire.packages.${prev.stdenv.hostPlatform.system}.default;
       })
 
+      # Upstream's prebuilt macos-x64 binary: nixpkgs' mise is frozen at the
+      # 26.05 pin, and Homebrew ships no Intel bottle (source build only).
+      # Bump: update version, then `nix store prefetch-file` the tarball URL.
+      # share/fish is left out: its vendor_conf.d would double the hm fish hook.
+      (final: prev: {
+        mise = final.stdenvNoCC.mkDerivation (finalAttrs: {
+          pname = "mise";
+          version = "2026.12.2";
+          src = final.fetchurl {
+            url = "https://github.com/jdx/mise/releases/download/v${finalAttrs.version}/mise-v${finalAttrs.version}-macos-x64.tar.gz";
+            hash = "sha256-X6uWrwqQgrKLfJatARRekyIyF5fEA6IWMkgqmWxaXNs=";
+          };
+          installPhase = ''
+            runHook preInstall
+            install -Dm755 bin/mise $out/bin/mise
+            install -Dm644 man/man1/mise.1 $out/share/man/man1/mise.1
+            runHook postInstall
+          '';
+          meta = {
+            mainProgram = "mise";
+            platforms = [ "x86_64-darwin" ];
+            sourceProvenance = [ final.lib.sourceTypes.binaryNativeCode ];
+          };
+        });
+      })
+
       # llm-agents overlay removed: upstream dropped x86_64-darwin outputs, so
       # `inputs.llm-agents.packages.x86_64-darwin` no longer evaluates here.
       # claude-agent-acp now comes straight from nixpkgs; claude-code and
