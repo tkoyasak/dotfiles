@@ -78,6 +78,7 @@
         ripgrep = "latest";
         "github:k1LoW/roots" = "latest";
         "github:cachix/secretspec" = "latest";
+        vp = "latest";
       };
     };
   };
