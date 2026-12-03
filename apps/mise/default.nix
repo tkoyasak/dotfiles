@@ -19,9 +19,9 @@
   # configured by an apps/<tool> module set `package = null` there (or, where
   # the module requires a package, drop it and init the shell by hand).
   # Still on nixpkgs, for lack of an Intel macOS binary upstream or because
-  # the nix build is deliberate: mise itself, git, direnv, atuin, delta, eza,
-  # fd, lazyjj, helix (flake overlay), and the rest of
-  # home/packages.nix.
+  # the nix build is deliberate: git, direnv, atuin, delta, eza, fd, lazyjj,
+  # helix (flake overlay), and the rest of home/packages.nix. mise itself
+  # comes from upstream's prebuilt binary via modules/overlays.nix.
   programs.mise = {
     enable = true;
 
@@ -29,6 +29,8 @@
     enableFishIntegration = true;
 
     globalConfig = {
+      settings.minimum_release_age = "7d";
+
       tools = {
         # Runtimes (apps/go, apps/npm, apps/rust)
         bun = "latest";
@@ -65,14 +67,21 @@
         dust = "latest";
         gh = "latest";
         ghq = "latest";
+        # Upstream ships no x86_64-apple-darwin binary; build from crates.io.
+        "cargo:hk" = "latest";
         jq = "latest";
         just = "latest";
         opencode = "latest";
         pinact = "latest";
+        # Upstream dropped pkl-macos-amd64 after 0.32.2.
+        pkl = "0.32.2";
+        prek = "latest";
         "github:dalance/procs" = "latest";
         ripgrep = "latest";
         "github:k1LoW/roots" = "latest";
         "github:cachix/secretspec" = "latest";
+        vp = "latest";
+        zizmor = "latest";
       };
     };
   };
