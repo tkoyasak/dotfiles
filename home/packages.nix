@@ -19,11 +19,7 @@
       # devShells.default + .envrc.
       # CLIs with an upstream x86_64-darwin release come from mise instead
       # (see apps/mise); only those without one stay here.
-      defuddle
-      fd
-      ffmpeg
       pkfire
-      python3
       xdg-ninja
       zstd
 
