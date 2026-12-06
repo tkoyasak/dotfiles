@@ -19,7 +19,7 @@
   # configured by an apps/<tool> module set `package = null` there (or, where
   # the module requires a package, drop it and init the shell by hand).
   # Still on nixpkgs, for lack of an Intel macOS binary upstream or because
-  # the nix build is deliberate: git, direnv, atuin, delta, eza, fd, lazyjj,
+  # the nix build is deliberate: git, direnv, atuin, delta, eza, lazyjj,
   # helix (flake overlay), and the rest of home/packages.nix. mise itself
   # comes from upstream's prebuilt binary via modules/overlays.nix.
   programs.mise = {
@@ -37,6 +37,8 @@
         deno = "latest";
         go = "latest";
         node = "26";
+        # uv finds this through the shim on PATH (see apps/uv).
+        python = "3.13";
         rust = {
           version = "stable";
           components = "rust-src,rust-analyzer,clippy,rustfmt,llvm-tools-preview";
@@ -64,7 +66,11 @@
         ast-grep = "latest";
         bat = "latest";
         betterleaks = "latest";
+        "npm:defuddle" = "latest";
         dust = "latest";
+        fd = "latest";
+        # No upstream macOS binary; conda-forge ships an osx-64 build.
+        "conda:ffmpeg" = "latest";
         gh = "latest";
         ghq = "latest";
         # Upstream ships no x86_64-apple-darwin binary; build from crates.io.
