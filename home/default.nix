@@ -18,6 +18,11 @@
     # changes in each release.
     stateVersion = "25.11";
 
+    # home-manager tracks master on purpose: release-26.05's modules reject
+    # `package = null` (jujutsu, claude-code MCP), which mise-installed tools
+    # need. Nixpkgs stays on 26.05, so silence the version-mismatch warning.
+    enableNixpkgsReleaseCheck = false;
+
     preferXdgDirectories = true;
 
     shell = {
