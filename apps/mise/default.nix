@@ -66,6 +66,7 @@
         ast-grep = "latest";
         bat = "latest";
         betterleaks = "latest";
+        cloudflared = "latest";
         "npm:defuddle" = "latest";
         dust = "latest";
         fd = "latest";
