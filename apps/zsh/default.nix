@@ -1,4 +1,9 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
 {
   programs.zsh = {
     enable = true;
@@ -31,9 +36,17 @@
       '';
     };
 
-    initContent = ''
-      add-zsh-hook chpwd ls_after_cd
-    '';
+    initContent = lib.mkMerge [
+      ''
+        add-zsh-hook chpwd ls_after_cd
+      ''
+      # nix-darwin's set-environment resets PATH, dropping the dir Rex prepends; restore it last.
+      (lib.mkAfter ''
+        if [ -n "$REX_BIN_DIR" ]; then
+          export PATH="$REX_BIN_DIR:$PATH"
+        fi
+      '')
+    ];
 
     plugins = [
       {

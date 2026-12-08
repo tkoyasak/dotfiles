@@ -33,6 +33,11 @@
         echo (string replace -r "^$HOME" '~' -- $PWD):
         eza -a
       end
+
+      # nix-darwin's set-environment resets PATH, dropping the dir Rex prepends; restore it.
+      if set -q REX_BIN_DIR
+        fish_add_path --path --prepend --move $REX_BIN_DIR
+      end
     '';
 
     plugins = [
