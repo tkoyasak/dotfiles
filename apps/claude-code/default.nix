@@ -27,6 +27,18 @@
         commit = "";
         pr = "";
       };
+      # settings.json is a read-only store symlink, so `/plugin install`
+      # can't persist enabledPlugins; declare marketplaces/plugins here.
+      extraKnownMarketplaces = {
+        pstack-claude.source = {
+          source = "github";
+          repo = "michael-denyer/pstack-claude";
+        };
+      };
+      enabledPlugins = {
+        "pstack@pstack-claude" = true;
+      };
+
       statusLine = {
         type = "command";
         command = "sh ${config.xdg.configHome}/claude/statusline.sh";
