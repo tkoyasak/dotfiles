@@ -36,6 +36,7 @@
       "codex"
       "dataflare"
       "figma"
+      "tailscale-app"
       "zed"
     ];
 
