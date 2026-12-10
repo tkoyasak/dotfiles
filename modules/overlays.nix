@@ -26,10 +26,10 @@
       (final: prev: {
         mise = final.stdenvNoCC.mkDerivation (finalAttrs: {
           pname = "mise";
-          version = "2026.12.2";
+          version = "2026.12.6";
           src = final.fetchurl {
             url = "https://github.com/jdx/mise/releases/download/v${finalAttrs.version}/mise-v${finalAttrs.version}-macos-x64.tar.gz";
-            hash = "sha256-X6uWrwqQgrKLfJatARRekyIyF5fEA6IWMkgqmWxaXNs=";
+            hash = "sha256-BItveFjGbvwdhikRBFot9R36ovKxP4+9t931r3UGqdk=";
           };
           installPhase = ''
             runHook preInstall
