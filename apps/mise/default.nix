@@ -29,7 +29,10 @@
     enableFishIntegration = true;
 
     globalConfig = {
-      settings.minimum_release_age = "7d";
+      settings = {
+        experimental = true;
+        minimum_release_age = "7d";
+      };
 
       tools = {
         # Runtimes (apps/go, apps/npm, apps/rust)
