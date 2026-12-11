@@ -84,10 +84,6 @@
       flake = false;
     };
 
-    shadcn-improve-skill = {
-      url = "github:shadcn/improve";
-      flake = false;
-    };
   };
 
   outputs =
