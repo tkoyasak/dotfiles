@@ -6,6 +6,5 @@ If a tool is missing, use the `run-tool` skill.
 
 ### External sources
 
-- Use the `web-search` skill to search or fetch the web.
 - To read a few files of a GitHub repository, use `gh repo read-file` and `gh repo read-dir` instead of cloning.
 - Clone with `ghq get`, not `git clone`. Find a local checkout with `ghq list -p`.
