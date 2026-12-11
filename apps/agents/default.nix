@@ -40,6 +40,13 @@
         input = "mattpocock-skills";
         subdir = "skills/engineering";
       };
+      # idPrefix keeps local IDs (`local/<name>`) from colliding with upstream
+      # sources; skills.explicit exposes them under a flat ID.
+      local = {
+        path = ./.;
+        subdir = "skills";
+        idPrefix = "local";
+      };
     };
 
     skills = {
@@ -69,6 +76,13 @@
         "prototype"
         "tdd"
       ];
+
+      # Local skills under a flat ID (the attr key is the ID; `path` names the
+      # dir under apps/agents/skills/).
+      explicit.run-tool = {
+        from = "local";
+        path = "run-tool";
+      };
     };
 
     # The claude target is synced with `rsync --delete`, but home-manager's

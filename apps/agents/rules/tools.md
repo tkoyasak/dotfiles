@@ -2,7 +2,7 @@
 
 Prefer `rg` over grep, `fd` over find, `bat` over cat, `eza` over ls, and `dust` over du. Use `jq` for JSON. Use `gh` for GitHub, not curl. Use the `ast-grep` skill for structural code search.
 
-If a tool is missing, use the `install-tool` skill. Never add it globally yourself.
+If a tool is missing, use the `run-tool` skill.
 
 ### External sources
 
