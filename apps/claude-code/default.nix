@@ -34,9 +34,14 @@
           source = "github";
           repo = "michael-denyer/pstack-claude";
         };
+        mattpocock.source = {
+          source = "github";
+          repo = "mattpocock/skills";
+        };
       };
       enabledPlugins = {
         "pstack@pstack-claude" = true;
+        "mattpocock-skills@mattpocock" = true;
       };
 
       statusLine = {

@@ -23,19 +23,6 @@
         input = "pkfire";
         subdir = "skills";
       };
-      # mattpocock/skills is laid out as skills/<category>/<name>/SKILL.md.
-      # agent-skills-nix turns a skill's discovered ID into its on-disk path,
-      # and Claude Code only finds skills at the skills-root top level. So we
-      # point each source at a single category dir: discovery then yields flat
-      # IDs (the skill names) that land at `<skills>/<name>/SKILL.md`.
-      mattpocock-productivity = {
-        input = "mattpocock-skills";
-        subdir = "skills/productivity";
-      };
-      mattpocock-engineering = {
-        input = "mattpocock-skills";
-        subdir = "skills/engineering";
-      };
       # idPrefix keeps local IDs (`local/<name>`) from colliding with upstream
       # sources; skills.explicit exposes them under a flat ID.
       local = {
@@ -55,20 +42,6 @@
         "defuddle"
         # pkfire
         "pkfire"
-        # mattpocock-productivity
-        "grill-me"
-        "grilling"
-        "handoff"
-        "teach"
-        # Upstream renamed writing-great-skills -> writing-for-agents.
-        "writing-for-agents"
-        # mattpocock-engineering
-        "codebase-design"
-        "diagnosing-bugs"
-        "domain-modeling"
-        "grill-with-docs"
-        "prototype"
-        "tdd"
       ];
 
       # Local skills under a flat ID (the attr key is the ID; `path` names the
