@@ -17,6 +17,8 @@
       cleanupPeriodDays = 999999;
       env = {
         DISABLE_ERROR_REPORTING = "1";
+        DISABLE_TELEMETRY = "1";
+        DISABLE_AUTOUPDATER = "1";
       };
       alwaysThinkingEnabled = true;
       autoMemoryEnabled = true;
@@ -26,6 +28,82 @@
       attribution = {
         commit = "";
         pr = "";
+      };
+
+      permissions = {
+        # Block --dangerously-skip-permissions (yolo mode) entirely.
+        disableBypassPermissionsMode = "disable";
+
+        # Deny rules from every scope are evaluated before allow rules, so no
+        # project or local allow can relax this list.
+        deny = [
+          # Secrets and credentials — never expose these to the agent.
+          "Read(**/.env)"
+          "Read(**/.env.*)"
+          "Read(**/secrets/**)"
+          "Read(**/*.pem)"
+          "Read(**/*.key)"
+          "Read(**/*.p12)"
+          "Read(**/id_rsa)"
+          "Read(**/id_ed25519)"
+          "Read(~/.ssh/id_*)"
+          "Read(~/.aws/**)"
+          "Read(~/.config/gh/hosts.yml)"
+          "Read(~/.netrc)"
+          # Destructive filesystem commands. `*` in a rule matches any text,
+          # not a shell glob, so these stay exact.
+          "Bash(rm -rf /)"
+          "Bash(rm -rf ~)"
+          "Bash(sudo rm *)"
+          # Pipelines are matched per subcommand, so block the bare shell
+          # that `curl ... | sh` pipes into.
+          "Bash(sh)"
+          "Bash(bash)"
+        ];
+      };
+
+      # OS-level (Seatbelt) isolation of Bash and its child processes.
+      # Unlike deny rules, this is enforced on the running process, so it
+      # holds even when a command does more than its name suggests.
+      sandbox = {
+        # enabled = true;
+        # gh fails TLS verification under macOS Seatbelt, so run it
+        # unsandboxed. It keeps its own credential access this way.
+        excludedCommands = [ "gh *" ];
+        # The sandbox already hides ~/.ssh (keeping known_hosts,
+        # allowed_signers and *.pub readable) and ~/.aws; deny the credential
+        # paths and secret env vars it leaves exposed. (The Read-tool deny
+        # rules above don't cover reads that happen via Bash.)
+        credentials = {
+          files = [
+            {
+              path = "~/.config/gh";
+              mode = "deny";
+            }
+            {
+              path = "~/.netrc";
+              mode = "deny";
+            }
+          ];
+          envVars = [
+            {
+              name = "GITHUB_TOKEN";
+              mode = "deny";
+            }
+            {
+              name = "GH_TOKEN";
+              mode = "deny";
+            }
+            {
+              name = "ANTHROPIC_API_KEY";
+              mode = "deny";
+            }
+            {
+              name = "NPM_TOKEN";
+              mode = "deny";
+            }
+          ];
+        };
       };
       # settings.json is a read-only store symlink, so `/plugin install`
       # can't persist enabledPlugins; declare marketplaces/plugins here.
