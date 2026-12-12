@@ -66,7 +66,7 @@
       # Unlike deny rules, this is enforced on the running process, so it
       # holds even when a command does more than its name suggests.
       sandbox = {
-        # enabled = true;
+        enabled = true;
         # gh fails TLS verification under macOS Seatbelt, so run it
         # unsandboxed. It keeps its own credential access this way.
         excludedCommands = [ "gh *" ];
