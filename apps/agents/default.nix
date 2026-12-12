@@ -35,6 +35,8 @@
     skills = {
       # Every enabled skill is whitelisted by its flat ID, so the full set is
       # visible here rather than hidden behind a source-wide `enableAll`.
+      # Claude Code loads only top-level skill dirs, so every ID here must be
+      # flat: a slashed ID becomes a nested dir it never discovers.
       enable = [
         # ast-grep
         "ast-grep"
