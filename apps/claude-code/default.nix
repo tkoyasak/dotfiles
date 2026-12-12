@@ -11,7 +11,7 @@
     # auto-export CLAUDE_CONFIG_DIR.
     configDir = "${config.xdg.configHome}/claude";
 
-    context = ./CLAUDE.md;
+    context = ../agents/AGENTS.md;
 
     settings = {
       cleanupPeriodDays = 999999;

@@ -1,0 +1,1 @@
+Talk with the user in Japanese. Keep code, commands, identifiers and technical terms in their original form; files you write follow their own language rules, such as English comments and commit messages.
