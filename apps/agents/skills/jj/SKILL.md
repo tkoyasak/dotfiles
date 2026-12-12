@@ -1,9 +1,7 @@
 ---
-name: vcs
-description: Use when running version control commands, git or jj: committing, rebasing, pushing, or reading history.
+name: jj
+description: Use when running jj commands: committing, rebasing, pushing, or opening PRs.
 ---
-
-A repo with a `.jj` directory is a jj repo, colocated or not: write through jj and keep git to read-only inspection. Elsewhere use git.
 
 ## jj operations
 

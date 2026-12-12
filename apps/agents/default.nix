@@ -50,9 +50,9 @@
         from = "local";
         path = "run-tool";
       };
-      explicit.vcs = {
+      explicit.jj = {
         from = "local";
-        path = "vcs";
+        path = "jj";
       };
     };
 
