@@ -70,6 +70,22 @@
         # gh fails TLS verification under macOS Seatbelt, so run it
         # unsandboxed. It keeps its own credential access this way.
         excludedCommands = [ "gh *" ];
+        # Package caches outside the project. Keep this to caches only:
+        # nothing on PATH (mise installs/shims, cargo/go bin), and no cache
+        # whose contents run later outside the sandbox (pre-commit, prek).
+        filesystem.allowWrite = [
+          "~/.cache/bun"
+          "~/.cache/deno"
+          "~/.cache/go"
+          "~/.cache/mise"
+          "~/.cache/nix"
+          "~/.cache/pnpm"
+          "~/.cache/rumdl"
+          "~/.cache/uv"
+          "~/.npm"
+          "~/.local/share/cargo/registry"
+          "~/.local/share/cargo/git"
+        ];
         # The sandbox already hides ~/.ssh (keeping known_hosts,
         # allowed_signers and *.pub readable) and ~/.aws; deny the credential
         # paths and secret env vars it leaves exposed. (The Read-tool deny
