@@ -50,6 +50,10 @@
         from = "local";
         path = "run-tool";
       };
+      explicit.vcs = {
+        from = "local";
+        path = "vcs";
+      };
     };
 
     # The claude target is synced with `rsync --delete`, but home-manager's
