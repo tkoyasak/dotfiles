@@ -5,7 +5,7 @@
   "prettier": {
     "allowed": false
   },
-  "language_servers": ["nixd", "nil", "oxfmt", "!eslint", "!deno", "..."],
+  "language_servers": ["nixd", "nil", "oxfmt", "rumdl", "!eslint", "!deno", "..."],
   "lsp": {
     "nixd": {
       "initialization_options": {
