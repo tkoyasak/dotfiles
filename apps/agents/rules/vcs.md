@@ -1,9 +1,9 @@
 ## Version control
 
-Clone with `ghq get`, not `git clone`. Find a local checkout with `ghq list -p`.
+Clone repositories with `ghq get` and find local checkouts with `ghq list -p`.
 
-In a repo with a `.jj` directory, write through jj and keep git to read-only inspection; use the `jj` skill for jj operations.
+When a repo has a `.jj` directory, make every change through jj and use git only to inspect; the `jj` skill covers jj operations.
 
-In repositories owned by tkoyasak (origin under `github.com/tkoyasak`), commit straight onto `main` rather than a branch and PR: in jj, stack changes on `main` and advance it with `jj bookmark set main -r <rev>`. Open a PR only when asked.
+In tkoyasak's own repositories (origin under `github.com/tkoyasak`), commit directly to `main`. With jj, stack changes on `main` and move the bookmark forward with `jj bookmark set main -r <rev>`. Open a PR only when asked.
 
-Make each commit one logical change. Write Conventional Commits messages with an imperative English subject and a body giving the why: the background and reason for the change, stated from facts you have checked. When the reason is unknown, find it out by checking or measuring before you write it.
+Keep each commit to one logical change. Write the message in Conventional Commits form with an imperative English subject, and use the body for the why: the background and reasons behind the change, based on facts you have checked. If you don't know the reason, check or measure until you do, then write it.

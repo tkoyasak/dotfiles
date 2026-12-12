@@ -1,3 +1,3 @@
 ## Code
 
-Code carries the how, tests the what, commit messages the why, and comments the why not. Name tests for the behaviour they pin down. Write a comment only where the code would invite an alternative that was rejected, saying why it was rejected. Write comments in English, whatever language the conversation uses.
+Each artifact carries one kind of knowledge: code says how, tests say what, commit messages say why, and comments say why not. Name each test after the behaviour it pins down. Comment only where a reader would reach for an alternative you rejected, and say why you rejected it. Write comments in English regardless of the conversation's language.
