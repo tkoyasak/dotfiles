@@ -91,7 +91,12 @@
         ripgrep = "latest";
         "github:k1LoW/roots" = "latest";
         "github:cachix/secretspec" = "latest";
-        "github:voidzero-dev/vite-plus" = "latest";
+        # The release tarball ships only vp; vpr and vpx are argv0 aliases
+        # that the npm package and Homebrew formula provide as extra links.
+        "github:voidzero-dev/vite-plus" = {
+          version = "latest";
+          postinstall = ''ln -sf vp "$MISE_TOOL_INSTALL_PATH/vpr" && ln -sf vp "$MISE_TOOL_INSTALL_PATH/vpx"'';
+        };
         zizmor = "latest";
       };
     };
