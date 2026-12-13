@@ -29,10 +29,11 @@ enabledPlugins = {
 
 ### Installed
 
-| Plugin                         | Source                                                                          | Notes                                                               |
-| ------------------------------ | ------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `pstack@pstack-claude`         | [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) | Skills + agents; SessionStart hook injects routing to `poteto-mode` |
-| `mattpocock-skills@mattpocock` | [mattpocock/skills](https://github.com/mattpocock/skills)                       | Skills only                                                         |
+| Plugin                             | Source                                                                                  | Notes                                                               |
+| ---------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `pstack@pstack-claude`             | [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude)         | Skills + agents; SessionStart hook injects routing to `poteto-mode` |
+| `mattpocock-skills@mattpocock`     | [mattpocock/skills](https://github.com/mattpocock/skills)                               | Skills only                                                         |
+| `modern-web-guidance@googlechrome` | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | Skills only                                                         |
 
 The `hm` plugin (MCP servers such as context7, playwright) is not declared
 here: `enableMcpIntegration` makes home-manager generate it from
