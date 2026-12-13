@@ -132,10 +132,15 @@
           source = "github";
           repo = "mattpocock/skills";
         };
+        googlechrome.source = {
+          source = "github";
+          repo = "GoogleChrome/modern-web-guidance";
+        };
       };
       enabledPlugins = {
         "pstack@pstack-claude" = true;
         "mattpocock-skills@mattpocock" = true;
+        "modern-web-guidance@googlechrome" = true;
       };
 
       statusLine = {
