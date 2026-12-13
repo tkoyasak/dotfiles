@@ -91,7 +91,7 @@
         ripgrep = "latest";
         "github:k1LoW/roots" = "latest";
         "github:cachix/secretspec" = "latest";
-        vp = "latest";
+        "github:voidzero-dev/vite-plus" = "latest";
         zizmor = "latest";
       };
     };
