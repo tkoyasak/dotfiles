@@ -3,8 +3,6 @@ name: jj
 description: Use when running jj commands: committing, rebasing, pushing, or opening PRs.
 ---
 
-## jj operations
-
 - jj changes quickly between releases, so check `jj help <cmd>` for any command or flag you are unsure of rather than relying on memory.
 - Give every message and path on the command line: a bare `jj describe`, `jj split` or `jj squash -i` opens an editor or diff UI that the agent cannot drive.
 - Bookmarks don't follow new commits. Move one with `jj bookmark set <name> -r <rev>` before `jj git push -b <name>`, or push an unnamed change with `jj git push -c <rev>`.
