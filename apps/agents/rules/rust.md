@@ -4,6 +4,6 @@ paths:
   - "**/Cargo.toml"
 ---
 
-## Rust
+# Rust
 
 Crate sources live under `$CARGO_HOME`, not `~/.cargo`.

@@ -1,4 +1,4 @@
-## Version control
+# Version control
 
 Clone repositories with `ghq get` and find local checkouts with `ghq list -p`.
 
