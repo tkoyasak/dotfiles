@@ -47,7 +47,7 @@ jj never runs git hooks, so run `mise run check` after committing and before pus
   imports `packages.nix`, which **auto-imports every `apps/*/` directory** and holds the
   global `home.packages` list.
 - **`apps/`** — one directory per tool, each a home-manager module (see below).
-- **`docs/`**, **`README.md`**, **`TODO.md`** — notes; not evaluated by Nix.
+- **`docs/`**, **`README.md`** — notes; not evaluated by Nix.
 
 ## Adding Apps
 

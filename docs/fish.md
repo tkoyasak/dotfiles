@@ -2,7 +2,7 @@
 
 friendly interactive shell。POSIX 非互換だが補完・シンタックスハイライト・履歴検索が標準で強力。
 
-設定: `apps/fish/default.nix`。login shell 切替は `TODO.md` 参照。
+設定: `apps/fish/default.nix`。
 
 ## 基本操作
 
