@@ -98,7 +98,14 @@ config.programs.git.settings.ghq.root        # returns a list
 builtins.head config.programs.git.settings.ghq.root  # first element
 ```
 
-### Agent skills
+### Agent rules and skills
+
+`apps/agents/rules/` and `apps/agents/skills/` are global: activation installs them for
+every project, so they never mention this repo, and each rule starts at `##` with no H1.
+Skills for this repo alone go in `.agents/skills/`. Write all of them for agents: terse
+paragraphs of punctuated sentences, headings and lists only where the user asks, and no
+detail an agent can discover itself. Show a draft and wait for approval before adding or
+redesigning one; apply small edits the user dictates directly.
 
 `apps/agents/default.nix` manages Agent Skills declaratively via
 [agent-skills-nix](https://github.com/Kyure-A/agent-skills-nix), rsyncing skill bundles
