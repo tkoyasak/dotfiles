@@ -123,6 +123,9 @@
       };
       # settings.json is a read-only store symlink, so `/plugin install`
       # can't persist enabledPlugins; declare marketplaces/plugins here.
+      # DISABLE_AUTOUPDATER also stops plugin auto-update, so update with
+      # `claude plugin update <plugin>@<marketplace>`. Plugin hooks run as
+      # shell commands, so read a plugin's hooks/ before enabling it.
       extraKnownMarketplaces = {
         pstack-claude.source = {
           source = "github";
