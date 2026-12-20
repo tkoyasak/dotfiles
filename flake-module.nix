@@ -103,7 +103,7 @@ in
     flake = buildSystemConfig config.host;
 
     perSystem =
-      psArgs@{
+      {
         lib,
         pkgs,
         system,
@@ -157,13 +157,6 @@ in
             description = "Update flake.lock";
           };
 
-          fmt = {
-            script = ''
-              exec nix fmt "$@"
-            '';
-            description = "Format code";
-          };
-
           check = {
             script = ''
               exec nix flake check --impure --no-build "$@"
@@ -204,32 +197,14 @@ in
 
         apps = appDefs |> lib.mapAttrs (name: app: mkApp app.script app.description);
 
-        pre-commit.settings.hooks = {
-          gitleaks.enable = true;
-          treefmt = {
-            enable = true;
-            package = psArgs.config.treefmt.build.wrapper;
-          };
-        };
-
         # `nix develop` (auto-loaded via direnv from .envrc) provides this
-        # repo's editing toolchain — kept out of global home.packages so
-        # only directories that opt-in see them.
-        #
-        # Formatters/linters come from treefmt-nix's build outputs so the
-        # `programs.<name>.enable = true` config in flake.nix is the single
-        # source of truth — adding a tool there exposes it both to
-        # `nix run .#fmt` and the editor CLI without duplication.
-        # LSPs (not treefmt programs) are listed bare.
+        # repo's Nix LSPs, kept out of global home.packages so only
+        # directories that opt in see them. Formatters come from mise.toml.
         devShells.default = pkgs.mkShell {
           packages = [
             pkgs.nil # Nix LSP
             pkgs.nixd # Nix LSP (stronger evaluation, complements nil)
-            psArgs.config.treefmt.build.wrapper
-          ]
-          ++ (lib.attrValues psArgs.config.treefmt.build.programs);
-          # Also installs the pre-commit hook into .git/hooks.
-          shellHook = psArgs.config.pre-commit.installationScript;
+          ];
         };
       };
   };

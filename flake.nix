@@ -59,16 +59,6 @@
       url = "github:hercules-ci/flake-parts";
     };
 
-    treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    git-hooks-nix = {
-      url = "github:cachix/git-hooks.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     ast-grep-skill = {
       url = "github:ast-grep/agent-skill";
       flake = false;
@@ -90,8 +80,6 @@
 
       imports = [
         ./flake-module.nix
-        inputs.treefmt-nix.flakeModule
-        inputs.git-hooks-nix.flakeModule
       ];
 
       host = {
@@ -104,16 +92,6 @@
           ./modules/overlays.nix
           ./modules/system.nix
         ];
-      };
-
-      perSystem = {
-        treefmt = {
-          projectRootFile = "flake.nix";
-          programs = {
-            nixfmt.enable = true;
-            oxfmt.enable = true;
-          };
-        };
       };
     };
 }
