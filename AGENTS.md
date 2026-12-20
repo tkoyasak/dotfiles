@@ -1,4 +1,4 @@
-# CLAUDE.md
+# dotfiles
 
 Personal macOS dotfiles on nix-darwin and home-manager, wired with flake-parts, for one host: `MacBookPro` (`x86_64-darwin`).
 

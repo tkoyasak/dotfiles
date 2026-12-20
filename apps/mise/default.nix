@@ -12,7 +12,7 @@
   # updatable without the nixpkgs cache or Homebrew bottles.
   #
   # Scope: global user CLI tools only. Project dev toolchains still come from
-  # each repo's flake devShell via direnv (see CLAUDE.md) — mise is not a
+  # each repo's flake devShell via direnv (see AGENTS.md) — mise is not a
   # replacement for that.
   #
   # Every global CLI with an upstream x86_64-darwin release lives here; tools
