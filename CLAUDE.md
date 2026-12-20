@@ -32,6 +32,8 @@ jj never runs git hooks, so run `mise run check` after committing and before pus
   apps, and `devShells.default`.
 - **`mise.toml`**, **`treefmt.toml`** — this repo's formatters and the `fmt` / `check`
   tasks.
+- **`.agents/`** — this repo's Claude Code skills and `settings.json` (hooks).
+  Activation links them into the gitignored `.claude/`.
 - **`modules/`** — system-level nix-darwin modules listed in `flake.nix` `host.modules`:
   - `apps.nix` — Homebrew `brews` / `casks` / `masApps`.
   - `home-manager.nix` — wires home-manager into nix-darwin and imports `../home`.

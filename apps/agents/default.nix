@@ -1,4 +1,12 @@
-{ inputs, config, ... }:
+{
+  inputs,
+  config,
+  lib,
+  ...
+}:
+let
+  dotfiles = "${builtins.head config.programs.git.settings.ghq.root}/github.com/tkoyasak/dotfiles";
+in
 {
   # agent-skills-nix: declarative Agent Skills management.
   # Discovers SKILL.md-bearing directories from `sources` and rsyncs the
@@ -16,7 +24,6 @@
       };
       obsidian = {
         input = "obsidian-skill";
-        # Upstream moved skills from `skills/` to `plugins/obsidian/skills/`.
         subdir = "plugins/obsidian/skills";
       };
       pkfire = {
@@ -38,11 +45,8 @@
       # Claude Code loads only top-level skill dirs, so every ID here must be
       # flat: a slashed ID becomes a nested dir it never discovers.
       enable = [
-        # ast-grep
         "ast-grep"
-        # obsidian (obsidianmd/obsidian-skills)
         "defuddle"
-        # pkfire
         "pkfire"
       ];
 
@@ -88,4 +92,24 @@
     rulesDir = ./rules;
     # hooksDir = ./hooks;
   };
+
+  # Claude Code reads project skills and hooks only from .claude, which this
+  # repo gitignores, so link the tracked .agents counterparts into it.
+  home.activation.linkDotfilesAgentConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run mkdir -p ${dotfiles}/.claude
+    run ln -sfn ../.agents/settings.json ${dotfiles}/.claude/settings.json
+    dst=${dotfiles}/.claude/skills
+    if [ -d ${dotfiles}/.agents/skills ]; then
+      run mkdir -p "$dst"
+      for src in ${dotfiles}/.agents/skills/*/; do
+        name=$(basename "$src")
+        run ln -sfn "../../.agents/skills/$name" "$dst/$name"
+      done
+      for link in "$dst"/*; do
+        if [ -L "$link" ] && [ ! -e "$link" ]; then
+          run rm "$link"
+        fi
+      done
+    fi
+  '';
 }
