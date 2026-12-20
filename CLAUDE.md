@@ -19,6 +19,9 @@ mise run check     # Check formatting and scan unpushed commits for secrets
 
 jj never runs git hooks, so run `mise run check` after committing and before pushing.
 
+Run `nix run .#build` to check a change. Leave `nix run .#switch` to the user: it asks
+for the sudo password, which an agent cannot type.
+
 `switch`/`build` pass `--impure` because the username is read at eval time via
 `builtins.getEnv "USER"` (see `flake.nix` `host.username`). `switch` re-exports
 `USER`/`HOME` through `sudo` so that lookup still resolves to the invoking user.
