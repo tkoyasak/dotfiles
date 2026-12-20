@@ -23,13 +23,13 @@ curl -fsSL https://install.determinate.systems/nix/tag/${VERSION} | sh -s -- ins
 nix run .#switch
 ```
 
-### 3. Install git hooks
+### 3. Check before pushing
 
-Via [git-hooks.nix](https://github.com/cachix/git-hooks.nix). Entering the
-dev shell installs the hooks into `.git/hooks`:
+The repo has no git hooks, and jj would not run them anyway. Run the format
+check and the secret scan of unpushed commits by hand:
 
 ```sh
-nix develop
+mise run check
 ```
 
 ## Garbage collection
