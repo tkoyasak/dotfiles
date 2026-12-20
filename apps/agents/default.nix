@@ -40,7 +40,7 @@
       enable = [
         # ast-grep
         "ast-grep"
-        # obsidian (kepano/obsidian-skills)
+        # obsidian (obsidianmd/obsidian-skills)
         "defuddle"
         # pkfire
         "pkfire"

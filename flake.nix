@@ -65,7 +65,7 @@
     };
 
     obsidian-skill = {
-      url = "github:kepano/obsidian-skills";
+      url = "github:obsidianmd/obsidian-skills";
       flake = false;
     };
 
