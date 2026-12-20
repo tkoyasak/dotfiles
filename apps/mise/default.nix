@@ -82,6 +82,7 @@
         "cargo:hk" = "latest";
         jq = "latest";
         just = "latest";
+        "github:h4ckf0r0day/obscura" = "latest";
         opencode = "latest";
         pinact = "latest";
         # Upstream dropped pkl-macos-amd64 after 0.32.2.
