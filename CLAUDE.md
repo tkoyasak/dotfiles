@@ -93,6 +93,13 @@ dotfiles repo follows its own rule: `flake-module.nix`'s `devShells.default` (en
 via `.envrc`'s `use flake`) provides `nil` and `nixd`, and `mise.toml` provides the
 formatters that `treefmt.toml` wires up.
 
+### Package managers wait out new releases
+
+npm, pnpm, bun (`apps/npm`) and mise (`apps/mise`) skip releases younger than 7 days,
+so a compromised version is usually caught and yanked before it can be installed. Give
+any new package manager the same setting, with its unit in a comment, since each tool
+counts in a different one.
+
 ### Cross-module references
 
 ```nix
