@@ -45,15 +45,15 @@ nix run .#help     # List all available commands
 
 ## Adding Apps
 
-Create `apps/<name>/default.nix`. It is auto-imported by `home/packages.nix` (which
-reads every entry under `apps/`), so no manual wiring is needed.
+Installing a tool follows the `add-tool` skill (`.agents/skills/add-tool`). An
+`apps/<name>/default.nix` holds only its config and shell wiring. It is auto-imported
+by `home/packages.nix` (which reads every entry under `apps/`), so no manual wiring is
+needed.
 
 ```nix
 # Template for apps/<name>/default.nix
-{ pkgs, config, ... }:
+{ config, ... }:
 {
-  home.packages = [ pkgs.<package> ];
-
   # Place config files (read-only symlink into the nix store)
   xdg.configFile."<name>/config".source = ./config;
 
