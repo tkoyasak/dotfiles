@@ -54,7 +54,7 @@
         # Configured by apps/<tool> modules
         claude-code = {
           version = "latest";
-          minimum_release_age = "1d";
+          minimum_release_age = "5h";
         };
         codex = "latest";
         fzf = "latest";
