@@ -79,6 +79,12 @@
         # No upstream macOS binary; conda-forge ships an osx-64 build.
         "conda:ffmpeg" = "latest";
         gh = "latest";
+        # gh extension, linked into gh's extension dir by apps/gh. The release
+        # assets are bare binaries named darwin-amd64 etc., so name the bin.
+        "github:github/gh-pr-artifact" = {
+          version = "latest";
+          bin = "gh-pr-artifact";
+        };
         ghq = "latest";
         "aqua:k1LoW/git-wt" = "latest";
         # Upstream ships no x86_64-apple-darwin binary; build from crates.io.
