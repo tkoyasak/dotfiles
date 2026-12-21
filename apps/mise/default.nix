@@ -52,7 +52,10 @@
         "github:pnpm/pnpm" = "latest";
 
         # Configured by apps/<tool> modules
-        claude-code = "latest";
+        claude-code = {
+          version = "latest";
+          minimum_release_age = "1d";
+        };
         codex = "latest";
         fzf = "latest";
         jujutsu = "latest";
