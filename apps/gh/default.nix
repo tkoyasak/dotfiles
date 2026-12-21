@@ -3,7 +3,10 @@ let
   # Extensions installed by mise (apps/mise). gh never looks up gh-* on PATH,
   # only in its extension dir, and `gh extension install` would keep a second,
   # unmanaged copy; linking the version-independent shim keeps mise the owner.
-  extensions = [ "gh-pr-artifact" ];
+  extensions = [
+    "gh-pr-artifact"
+    "gh-slimify"
+  ];
 in
 {
   xdg.dataFile = builtins.listToAttrs (

@@ -79,8 +79,12 @@
         # No upstream macOS binary; conda-forge ships an osx-64 build.
         "conda:ffmpeg" = "latest";
         gh = "latest";
-        # gh extension, linked into gh's extension dir by apps/gh. The release
+        # gh extensions, linked into gh's extension dir by apps/gh. Their release
         # assets are bare binaries named darwin-amd64 etc., so name the bin.
+        "github:fchimpan/gh-slimify" = {
+          version = "latest";
+          bin = "gh-slimify";
+        };
         "github:github/gh-pr-artifact" = {
           version = "latest";
           bin = "gh-pr-artifact";
