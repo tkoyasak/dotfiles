@@ -34,6 +34,7 @@
       "claude"
       "cloudflare-warp"
       "codex"
+      "cra"
       "dataflare"
       "figma"
       "tailscale-app"
