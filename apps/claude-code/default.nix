@@ -31,6 +31,8 @@
       };
 
       permissions = {
+        defaultMode = "auto";
+
         # Block --dangerously-skip-permissions (yolo mode) entirely.
         disableBypassPermissionsMode = "disable";
 
