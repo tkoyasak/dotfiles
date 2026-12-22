@@ -22,6 +22,7 @@
       };
       alwaysThinkingEnabled = true;
       autoMemoryEnabled = true;
+      syncClaudeAiSkills = false;
       model = "opus";
       effortLevel = "high";
       language = "japanese";
