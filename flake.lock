@@ -211,22 +211,6 @@
         "type": "github"
       }
     },
-    "obsidian-skill": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797270654,
-        "narHash": "sha256-Xk2U/52txz+Yei9IW0Uv24PmZIDKpasWYjt/bURRzKs=",
-        "owner": "obsidianmd",
-        "repo": "obsidian-skills",
-        "rev": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
-        "type": "github"
-      },
-      "original": {
-        "owner": "obsidianmd",
-        "repo": "obsidian-skills",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "agent-skills": "agent-skills",
@@ -239,7 +223,6 @@
         "mcp-servers-nix": "mcp-servers-nix",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
-        "obsidian-skill": "obsidian-skill",
         "rust-overlay": "rust-overlay"
       }
     },

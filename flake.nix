@@ -57,11 +57,6 @@
       flake = false;
     };
 
-    obsidian-skill = {
-      url = "github:obsidianmd/obsidian-skills";
-      flake = false;
-    };
-
   };
 
   outputs =

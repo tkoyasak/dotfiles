@@ -22,10 +22,6 @@ in
         input = "ast-grep-skill";
         subdir = "ast-grep/skills";
       };
-      obsidian = {
-        input = "obsidian-skill";
-        subdir = "plugins/obsidian/skills";
-      };
       # idPrefix keeps local IDs (`local/<name>`) from colliding with upstream
       # sources; skills.explicit exposes them under a flat ID.
       local = {
@@ -42,7 +38,6 @@ in
       # flat: a slashed ID becomes a nested dir it never discovers.
       enable = [
         "ast-grep"
-        "defuddle"
       ];
 
       # Local skills under a flat ID (the attr key is the ID; `path` names the
