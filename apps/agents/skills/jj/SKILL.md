@@ -1,6 +1,6 @@
 ---
 name: jj
-description: Use when running jj commands: committing, rebasing, pushing, or opening PRs.
+description: "Use when running jj commands: committing, rebasing, pushing, or opening PRs."
 ---
 
 - jj changes quickly between releases, so check `jj help <cmd>` for any command or flag you are unsure of rather than relying on memory.
