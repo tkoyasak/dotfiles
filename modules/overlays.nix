@@ -14,11 +14,6 @@
       inputs.brew-nix.overlays.default
       inputs.helix.overlays.default
 
-      # pkf wraps the Pkl CLI onto PATH, so no separate pkl install is needed.
-      (final: prev: {
-        pkfire = inputs.pkfire.packages.${prev.stdenv.hostPlatform.system}.default;
-      })
-
       # Upstream's prebuilt macos-x64 binary: nixpkgs' mise is frozen at the
       # 26.05 pin, and Homebrew ships no Intel bottle (source build only).
       # Bump: update version, then `nix store prefetch-file` the tarball URL.

@@ -26,10 +26,6 @@ in
         input = "obsidian-skill";
         subdir = "plugins/obsidian/skills";
       };
-      pkfire = {
-        input = "pkfire";
-        subdir = "skills";
-      };
       # idPrefix keeps local IDs (`local/<name>`) from colliding with upstream
       # sources; skills.explicit exposes them under a flat ID.
       local = {
@@ -47,7 +43,6 @@ in
       enable = [
         "ast-grep"
         "defuddle"
-        "pkfire"
       ];
 
       # Local skills under a flat ID (the attr key is the ID; `path` names the
