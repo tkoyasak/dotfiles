@@ -92,6 +92,7 @@
         };
         ghq = "latest";
         "aqua:k1LoW/git-wt" = "latest";
+        "cargo:hari" = "latest";
         # Upstream ships no x86_64-apple-darwin binary; build from crates.io.
         "cargo:hk" = "latest";
         jq = "latest";
