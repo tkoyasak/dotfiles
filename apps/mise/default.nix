@@ -34,8 +34,10 @@
         minimum_release_age = "7d";
       };
 
+      # Within each group: registry names first, then backend-prefixed names,
+      # each in alphabetical order of the whole key.
       tools = {
-        # Runtimes (apps/go, apps/npm, apps/rust)
+        # Runtimes and package managers
         bun = "latest";
         deno = "latest";
         go = "latest";
@@ -47,41 +49,36 @@
           components = "rust-src,rust-analyzer,clippy,rustfmt,llvm-tools-preview";
           targets = "wasm32-unknown-unknown";
         };
+        uv = "latest";
         # aqua's registry entry lacks darwin/amd64, but upstream releases ship
         # a standalone pnpm-darwin-x64 binary.
         "github:pnpm/pnpm" = "latest";
+        # The release tarball ships only vp; vpr and vpx are argv0 aliases
+        # that the npm package and Homebrew formula provide as extra links.
+        "github:voidzero-dev/vite-plus" = {
+          version = "latest";
+          postinstall = ''ln -sf vp "$MISE_TOOL_INSTALL_PATH/vpr" && ln -sf vp "$MISE_TOOL_INSTALL_PATH/vpx"'';
+        };
 
-        # Configured by apps/<tool> modules
+        # Coding agents
         antigravity-cli = "latest"; # TODO: config
         claude-code = {
           version = "latest";
           minimum_release_age = "5h";
         };
         codex = "latest";
-        fzf = "latest";
+        opencode = "latest";
+
+        # Git and GitHub; apps/gh links the gh-* extensions into gh's
+        # extension dir.
+        gh = "latest";
+        ghq = "latest";
         jujutsu = "latest";
         lazygit = "latest";
-        starship = "latest";
-        television = "latest";
-        tmux = "latest";
-        uv = "latest";
-        yazi = "latest";
-        zellij = "latest";
-        zoxide = "latest";
-
-        # Plain CLIs
-        ast-grep = "latest";
-        bat = "latest";
-        betterleaks = "latest";
-        cloudflared = "latest";
-        "npm:defuddle" = "latest";
-        dust = "latest";
-        fd = "latest";
-        # No upstream macOS binary; conda-forge ships an osx-64 build.
-        "conda:ffmpeg" = "latest";
-        gh = "latest";
-        # gh extensions, linked into gh's extension dir by apps/gh. Their release
-        # assets are bare binaries named darwin-amd64 etc., so name the bin.
+        "aqua:github/gh-stack" = "latest";
+        "aqua:k1LoW/git-wt" = "latest";
+        # The github: extensions release bare binaries named darwin-amd64 etc.,
+        # so name the bin.
         "github:fchimpan/gh-slimify" = {
           version = "latest";
           bin = "gh-slimify";
@@ -90,32 +87,39 @@
           version = "latest";
           bin = "gh-pr-artifact";
         };
-        # The aqua registry already names this one's bin.
-        "aqua:github/gh-stack" = "latest";
-        ghq = "latest";
-        "aqua:k1LoW/git-wt" = "latest";
-        "cargo:hari" = "latest";
-        # Upstream ships no x86_64-apple-darwin binary; build from crates.io.
-        "cargo:hk" = "latest";
+        "github:k1LoW/roots" = "latest";
+
+        # Others
+        ast-grep = "latest";
+        bat = "latest";
+        betterleaks = "latest";
+        cloudflared = "latest";
+        dust = "latest";
+        fd = "latest";
+        fzf = "latest";
         jq = "latest";
         just = "latest";
-        "github:h4ckf0r0day/obscura" = "latest";
-        opencode = "latest";
         pinact = "latest";
         # Upstream dropped pkl-macos-amd64 after 0.32.2.
         pkl = "0.32.2";
         prek = "latest";
-        "github:dalance/procs" = "latest";
         ripgrep = "latest";
-        "github:k1LoW/roots" = "latest";
-        "github:cachix/secretspec" = "latest";
-        # The release tarball ships only vp; vpr and vpx are argv0 aliases
-        # that the npm package and Homebrew formula provide as extra links.
-        "github:voidzero-dev/vite-plus" = {
-          version = "latest";
-          postinstall = ''ln -sf vp "$MISE_TOOL_INSTALL_PATH/vpr" && ln -sf vp "$MISE_TOOL_INSTALL_PATH/vpx"'';
-        };
+        starship = "latest";
+        television = "latest";
+        tmux = "latest";
+        yazi = "latest";
+        zellij = "latest";
         zizmor = "latest";
+        zoxide = "latest";
+        "cargo:hari" = "latest";
+        # Upstream ships no x86_64-apple-darwin binary; build from crates.io.
+        "cargo:hk" = "latest";
+        # No upstream macOS binary; conda-forge ships an osx-64 build.
+        "conda:ffmpeg" = "latest";
+        "github:cachix/secretspec" = "latest";
+        "github:dalance/procs" = "latest";
+        "github:h4ckf0r0day/obscura" = "latest";
+        "npm:defuddle" = "latest";
       };
     };
   };
