@@ -107,9 +107,7 @@
 
       # Official — github.com/orgs/zed-extensions/repositories
       "astro"
-      "deno"
       "git-firefly"
-      "haskell"
       "nix"
       "scheme"
       "sql"
@@ -117,7 +115,6 @@
 
       # Community / third-party
       "comment"
-      "flatbuffers"
       "github-actions"
       "oxc"
       "pkl"
