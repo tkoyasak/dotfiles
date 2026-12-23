@@ -52,6 +52,7 @@
         "github:pnpm/pnpm" = "latest";
 
         # Configured by apps/<tool> modules
+        antigravity-cli = "latest"; # TODO: config
         claude-code = {
           version = "latest";
           minimum_release_age = "5h";
