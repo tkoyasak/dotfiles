@@ -90,6 +90,8 @@
           version = "latest";
           bin = "gh-pr-artifact";
         };
+        # The aqua registry already names this one's bin.
+        "aqua:github/gh-stack" = "latest";
         ghq = "latest";
         "aqua:k1LoW/git-wt" = "latest";
         "cargo:hari" = "latest";

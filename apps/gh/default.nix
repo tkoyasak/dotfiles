@@ -6,6 +6,7 @@ let
   extensions = [
     "gh-pr-artifact"
     "gh-slimify"
+    "gh-stack"
   ];
 in
 {
