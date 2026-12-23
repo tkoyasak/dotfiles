@@ -11,6 +11,8 @@ excludes = [
   ".hgignore",
   ".svnignore",
   "LICENSE",
+  # Rex reports its skill as outdated unless it matches byte for byte.
+  "apps/agents/skills/rex/SKILL.md",
 ]
 
 [formatter.nixfmt]

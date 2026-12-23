@@ -149,6 +149,19 @@
         "modern-web-guidance@googlechrome" = true;
       };
 
+      # `rex skill setup` can't add this itself: settings.json is read-only.
+      hooks.SessionStart = [
+        {
+          hooks = [
+            {
+              type = "command";
+              command = "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'";
+              timeout = 5;
+            }
+          ];
+        }
+      ];
+
       statusLine = {
         type = "command";
         command = "sh ${config.xdg.configHome}/claude/statusline.sh";

@@ -50,6 +50,12 @@ in
         from = "local";
         path = "jj";
       };
+      # Not left to `rex skill setup`: Rex.app runs it without
+      # CLAUDE_CONFIG_DIR, so it writes to ~/.claude instead.
+      explicit.rex = {
+        from = "local";
+        path = "rex";
+      };
     };
 
     # The claude target is synced with `rsync --delete`, but home-manager's
