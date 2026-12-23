@@ -9,4 +9,4 @@ run = "treefmt"
 
 [tasks.check]
 description = "Check formatting and scan unpushed commits for secrets"
-run = ["treefmt --ci", "betterleaks git --no-banner --redact --log-opts=origin/main..HEAD"]
+run = ["treefmt --ci", "betterleaks git --no-banner --redact --revision=origin/main..HEAD"]
