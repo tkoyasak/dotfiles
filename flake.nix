@@ -57,6 +57,11 @@
       flake = false;
     };
 
+    juke = {
+      url = "github:tkoyasak/juke";
+      flake = false;
+    };
+
   };
 
   outputs =

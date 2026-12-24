@@ -1,4 +1,22 @@
-{ pkgs, config, ... }:
+{
+  inputs,
+  lib,
+  pkgs,
+  config,
+  ...
+}:
+let
+  # A mise build would keep a store path of git that garbage collection can
+  # remove. Built here, juke depends on that git and follows its updates.
+  juke = pkgs.rustPlatform.buildRustPackage {
+    pname = "juke";
+    version = inputs.juke.shortRev;
+    src = inputs.juke;
+    cargoLock.lockFile = "${inputs.juke}/Cargo.lock";
+    env.REAL_GIT = lib.getExe config.programs.git.package;
+    meta.mainProgram = "juke";
+  };
+in
 {
   programs.jujutsu = {
     enable = true;
@@ -9,6 +27,9 @@
         name = "tkoyasak";
         email = "72780548+tkoyasak@users.noreply.github.com";
       };
+
+      # Runs pre-push hooks, which jj skips with `git push --no-verify`.
+      git.executable-path = lib.getExe juke;
 
       lazyjj = { };
 

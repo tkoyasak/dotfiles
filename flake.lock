@@ -139,6 +139,22 @@
         "type": "github"
       }
     },
+    "juke": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798090272,
+        "narHash": "sha256-A8O5fVfkjqhIXPW3EoNUXzoPq234Xq80XpRxlOK8GYw=",
+        "owner": "tkoyasak",
+        "repo": "juke",
+        "rev": "fe94bc10d6475b1eff69c81c46d00d3a7eb509dd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tkoyasak",
+        "repo": "juke",
+        "type": "github"
+      }
+    },
     "mcp-servers-nix": {
       "inputs": {
         "nixpkgs": [
@@ -220,6 +236,7 @@
         "flake-parts": "flake-parts",
         "helix": "helix",
         "home-manager": "home-manager",
+        "juke": "juke",
         "mcp-servers-nix": "mcp-servers-nix",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
