@@ -117,7 +117,6 @@
         zellij = "latest";
         zizmor = "latest";
         zoxide = "latest";
-        "cargo:hari" = "latest";
         # Upstream ships no x86_64-apple-darwin binary; build from crates.io.
         "cargo:hk" = "latest";
         # No upstream macOS binary; conda-forge ships an osx-64 build.
