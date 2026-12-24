@@ -13,7 +13,7 @@ mise run fmt       # Format with treefmt
 mise run check     # Check formatting and scan unpushed commits for secrets
 ```
 
-Run `nix run .#build` to check a change, and leave `switch` to the user: it asks for the sudo password, which an agent cannot type. jj never runs git hooks, so run `mise run check` after committing and before pushing. `build` and `switch` pass `--impure` because `flake.nix` reads the username with `builtins.getEnv "USER"`.
+Run `nix run .#build` to check a change, and leave `switch` to the user: it asks for the sudo password, which an agent cannot type. This repo has no git hooks, so run `mise run check` after committing and before pushing. `build` and `switch` pass `--impure` because `flake.nix` reads the username with `builtins.getEnv "USER"`.
 
 ## Layout
 

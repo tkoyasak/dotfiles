@@ -25,8 +25,8 @@ nix run .#switch
 
 ### 3. Check before pushing
 
-The repo has no git hooks, and jj would not run them anyway. Run the format
-check and the secret scan of unpushed commits by hand:
+The repo has no git hooks. Run the format check and the secret scan of unpushed
+commits by hand:
 
 ```sh
 mise run check
