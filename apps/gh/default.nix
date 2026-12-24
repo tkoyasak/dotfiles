@@ -5,6 +5,7 @@ let
   # unmanaged copy; linking the version-independent shim keeps mise the owner.
   extensions = [
     "gh-pr-artifact"
+    "gh-secure"
     "gh-slimify"
     "gh-stack"
   ];

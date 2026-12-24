@@ -87,6 +87,12 @@
           version = "latest";
           bin = "gh-pr-artifact";
         };
+        # Every release so far is a prerelease, which mise skips by default.
+        "github:GitHubSecurityLab/gh-secure" = {
+          version = "latest";
+          bin = "gh-secure";
+          prerelease = true;
+        };
         "github:k1LoW/roots" = "latest";
 
         # Others
