@@ -4,6 +4,6 @@ let
 in
 {
   home.sessionVariables = {
-    FADING_HOME = "${ghqRoot}/local/fading";
+    HEADLOCK_HOME = "${ghqRoot}/local/headlock";
   };
 }
