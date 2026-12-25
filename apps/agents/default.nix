@@ -50,10 +50,8 @@ in
         from = "local";
         path = "jj";
       };
-      explicit.rename-repo = {
-        from = "local";
-        path = "rename-repo";
-      };
+      # skills/rename-repo is left out: renames are too rare to keep its
+      # description loaded in every session.
       # Not left to `rex skill setup`: Rex.app runs it without
       # CLAUDE_CONFIG_DIR, so it writes to ~/.claude instead.
       explicit.rex = {
