@@ -25,6 +25,6 @@ Add tools with the `add-tool` skill. Global CLIs come from mise (`apps/mise`) be
 
 LSPs, formatters and linters belong in each project's devShell or `mise.toml`, not in global packages. This repo follows the same rule: its devShell provides `nil` and `nixd`, and `mise.toml` provides the formatters.
 
-npm, pnpm, bun (`apps/npm`) and mise (`apps/mise`) skip releases younger than 7 days, so a compromised version is usually caught and yanked before it can be installed. Give any new package manager the same setting, with its unit in a comment, since each tool counts in a different one.
+npm, pnpm, bun (`apps/npm`), cargo (`apps/rust`) and mise (`apps/mise`) skip releases younger than 7 days, so a compromised version is usually caught and yanked before it can be installed. Give any new package manager the same setting, with its unit in a comment, since each tool counts in a different one.
 
 `apps/agents/rules/` and `apps/agents/skills/` are global: activation installs them for every project, so they never mention this repo. Skills for this repo alone go in `.agents/skills/`. Write rules, skills and this file for agents, leaving out anything an agent can discover by reading the repo. Show a draft and wait for approval before adding or redesigning one.
