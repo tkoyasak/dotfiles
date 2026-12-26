@@ -46,7 +46,9 @@
         python = "3.13";
         rust = {
           version = "stable";
-          components = "rust-src,rust-analyzer,clippy,rustfmt,llvm-tools-preview";
+          # Not llvm-tools-preview: rustup lists it as llvm-tools, so mise never
+          # finds the -preview name and reinstalls rust on every exec.
+          components = "rust-src,rust-analyzer,clippy,rustfmt,llvm-tools";
           targets = "wasm32-unknown-unknown";
         };
         uv = "latest";
