@@ -109,6 +109,7 @@
         # Upstream dropped pkl-macos-amd64 after 0.32.2.
         pkl = "0.32.2";
         prek = "latest";
+        restic = "latest";
         ripgrep = "latest";
         starship = "latest";
         television = "latest";
