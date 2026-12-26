@@ -101,6 +101,7 @@
         ast-grep = "latest";
         bat = "latest";
         betterleaks = "latest";
+        cloudflare-cf = "latest";
         cloudflared = "latest";
         dust = "latest";
         fd = "latest";
